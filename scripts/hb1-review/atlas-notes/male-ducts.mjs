@@ -1,5 +1,15 @@
 // Atlas notes for "Male Atlas II" (anatomy-09b: epididymis, ductus deferens, accessory glands, penis): see atlas-notes/epithelium-simple.mjs for the format.
 export const concepts = {
+  ampullaPlate: {
+    f: ['A <b>wide lumen</b> filled by many thin, <b>branching mucosal folds</b>, with <b>glandular crypts</b> between them.', 'The wall has <b>three layers of smooth muscle</b>: thin inner longitudinal, thick middle circular and thin outer longitudinal.'],
+    l: ['The ductus deferens has a small, star-shaped lumen; its ampulla has a wide one with branching folds.', 'The ejaculatory duct has no muscle coat of its own, so a thick muscle wall rules it out.', 'It can look like the uterine tube: check the three clear muscle layers and that there are no ciliated cells.'],
+    a: ['The ampulla is the widened end of the ductus deferens, behind the bladder and medial to the seminal vesicle.', 'It joins the duct of the seminal vesicle to form the ejaculatory duct.'],
+  },
+  vesselsUnknown: {
+    f: ['<b>Blood vessels</b> of different sizes: some are packed with red blood cells and have a wall of smooth muscle.', 'Between them lie many wavy fibres of <b>connective tissue</b>.'],
+    l: ['Red blood cells in the lumen show a blood vessel.', 'Some of the small empty spaces with a dark lining could be small vessels or ducts; the picture alone does not settle it.'],
+    a: ['Every organ has vessels in its connective tissue, so vessels alone do not name the organ.'],
+  },
   epididymis: {
     f: ['A <b>single, highly coiled duct</b> cut many times, lined by <b>pseudostratified columnar epithelium with long stereocilia</b>, with a thin ring of smooth muscle and loose connective tissue between the loops.', 'The lumen is round, smooth and often full of sperm.'],
     l: ['The regular, round outline of the lumen, the tall cells with long “hairs” and the sperm inside are the clues.', 'Stereocilia are long non-motile microvilli, not cilia.'],
@@ -183,7 +193,8 @@ export const pages = {
   'x-ma117': 'ductusDeferensLow',
   'x-ma118': 'ampulla',
   'x-ma118-2': 'ampullaSV',
-  'x-ma120': 'ejaculatory',
+  'x-ma120': 'ampullaPlate',
+  'x-p2-302': 'ampullaPlate',
   'x-ma121': 'ejaculatory',
   'x-ma121-3': 'prostateZones',
   'x-ma122': 'malePelvis',
@@ -213,7 +224,7 @@ export const pages = {
   'x-p3-9': 'epididymisHigh',
   'x-p1-138': 'deferensSlide',
   'x-p1-139': 'deferensCheck',
-  'x-p2-308': 'prostate',
+  'x-p2-308': 'vesselsUnknown',
   'x-p3-10': 'prostate',
   'x-p2-312': 'prostateCheck',
   'x-p2-310': 'glandDuctsCheck',

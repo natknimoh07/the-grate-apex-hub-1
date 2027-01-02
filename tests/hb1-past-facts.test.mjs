@@ -18,7 +18,7 @@ function bank(course) {
   }
   return banks.get(course);
 }
-const courseOf = (lessonId) => lessonId.split('-')[0];
+const courseOf = (lessonId) => lessonById.get(lessonId)?.course ?? lessonId.split('-')[0];
 
 test('every HB1 statement is on a real lesson, plain text, and names real past questions of that lesson’s course', () => {
   let questions = 0;

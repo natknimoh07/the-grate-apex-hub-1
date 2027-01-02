@@ -5,9 +5,10 @@ import { useMemo } from 'react';
 import { StyleSheet, type TextStyle, View } from 'react-native';
 
 import { wrapPieces } from '@/components/learning/illustration';
-import { Rich } from '@/components/learning/legacy-blocks';
+import { LegacyBlocks, Rich } from '@/components/learning/legacy-blocks';
 import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
+import { blockOf } from '@/data/hb2-study';
 import { markSegments, marksToTags } from '@/data/lesson-marks';
 import { useThemedStyles } from '@/hooks/use-theme';
 
@@ -21,8 +22,12 @@ export function MarkedText({ text, style }: { text: string; style?: (TextStyle |
   return (
     <>
       {segments.map((segment, i) =>
-        segment.kind === 'text' ? (
+        segment.kind === 'heading' ? (
+          <Rich key={i} x={rich(segment.text)} style={[base, styles.heading]} />
+        ) : segment.kind === 'text' ? (
           <Rich key={i} x={rich(segment.text)} style={base} />
+        ) : segment.kind !== 'list' ? (
+          <LegacyBlocks key={i} blocks={[blockOf(segment, rich)]} inside />
         ) : (
           <View key={i} style={[wrapPieces, { marginBottom: base.marginBottom ?? 12 }]}>
             {segment.items.map((item, j) => (
@@ -40,6 +45,7 @@ export function MarkedText({ text, style }: { text: string; style?: (TextStyle |
 
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
+    heading: { fontSize: 17, fontWeight: '700', color: colors.text, marginTop: 10, marginBottom: 6 },
     item: { flexDirection: 'row', alignItems: 'flex-start' },
     itemGap: { marginBottom: 6 },
     marker: { minWidth: 24, marginBottom: 0, color: colors.primaryText, fontWeight: '600' },

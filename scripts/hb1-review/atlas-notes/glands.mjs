@@ -1,5 +1,15 @@
 // Atlas notes for "Glands Atlas" (anatomy-04c): see atlas-notes/epithelium-simple.mjs for the format.
 export const concepts = {
+  adrenalLayers: {
+    f: ['<b>A</b> is the connective-tissue <b>capsule</b>; <b>B</b> the thin zona glomerulosa, cells in round clumps; <b>C</b> the wide, pale zona fasciculata, cells in long straight cords; <b>D</b> the darker zona reticularis, cells in a network; <b>E</b> the <b>medulla</b>, with wide veins.', 'There are no ducts anywhere: this is an endocrine gland.'],
+    l: ['The pale middle zone is the widest: find it first, then name the zones on either side of it.', 'Do not mistake the capsule for epidermis: it is connective tissue with vessels, not layers of cells.'],
+    a: ['The cortex makes steroid hormones: aldosterone (glomerulosa), cortisol (fasciculata) and androgens (reticularis).', 'The medulla makes adrenaline and noradrenaline; its cells come from the neural crest.'],
+  },
+  parotidSerous: {
+    f: ['Every acinus is <b>serous</b>: cells full of fine, dark granules (<b>SC</b>) with a <b>round nucleus near the base</b>.', 'A small <b>intercalated duct (ID)</b> with a low lining lies between the acini.', 'There are no pale mucous units.'],
+    l: ['All dark serous acini: think parotid. Mixed, mostly serous: submandibular. Mostly pale mucous: sublingual.', 'The pancreas also has serous acini, but it has islets and no striated ducts.'],
+    a: ['The parotid is the largest salivary gland; its duct (Stensen’s duct) opens opposite the upper second molar.', 'Its watery secretion is rich in amylase.'],
+  },
   glandDev: {
     f: ['A gland starts as a <b>bud of epithelium that grows down</b> into the connective tissue.', 'If the stalk stays open it becomes an <b>exocrine gland</b> with a duct to the surface; if the stalk disappears it becomes an <b>endocrine gland</b> that releases hormone into blood.'],
     l: ['Do not mix up the two: exocrine glands have ducts, endocrine glands are ductless and sit next to capillaries.'],
@@ -129,7 +139,7 @@ export const pages = {
   'x-bt096-2': 'endoFollicles',
   'x-bt096-3': 'endoCords',
   'x-bt097': 'exoGland',
-  'x-bt098': 'skinGlands',
+  'x-bt098': 'adrenalLayers',
   'x-bt101': 'glandTypesDraw',
   'x-bt102': 'tubularSimple',
   'x-bt103': 'coiledTubular',
@@ -146,6 +156,6 @@ export const pages = {
   'x-bt121': 'mixedGland',
   'x-bt122': 'submandibular',
   'x-bt122-2': ['mixedGland', 'Labels: serous acini (SA), mucous acini (MA), a duct in connective tissue (DCT) and an excretory duct; match each to its look.'],
-  'x-bt122-3': 'sublingual',
+  'x-bt122-3': 'parotidSerous',
   'x-bt123-2': 'secretionModes',
 };

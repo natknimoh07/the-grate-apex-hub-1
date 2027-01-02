@@ -1,6 +1,5225 @@
 {
  "about": "HB1 past questions (past and predicted papers) that no lesson of their course covers well (scripts/hb1-review/lesson-sets.mjs). They stay in the past papers, By topic and the custom quiz; teach each idea in src/data/past-facts/hb1-<course>.ts (AGENTS.md, \"When new past questions are added\").",
  "gaps": {
+  "hb3pharm1": [
+   {
+    "id": "6f9458a1",
+    "topic": "blood",
+    "best": "hb3pharm1-interactions",
+    "coverage": 0.23,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "95511e0c",
+    "topic": "blood",
+    "best": "hb3pharm1-targets",
+    "coverage": 0.13,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "62e23b62",
+    "topic": "blood",
+    "best": "hb3pharm2-vasodilators",
+    "coverage": 0.5,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "49ce3162",
+    "topic": "blood",
+    "best": "hb3pharm1-sympathomimetics",
+    "coverage": 0.33,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   }
+  ],
+  "hb3pharm2": [
+   {
+    "id": "c2992fdd",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "8cb30e4e",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e0af585e",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "aaa00447",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f880e353",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3e637ca2",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f95cc28d",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d3c3e609",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ce632451",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d309d811",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b565a0fe",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4ee1f04f",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c8d7619a",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.39,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "263aa430",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.32,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "51240dc1",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.21,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9054ac7c",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e96c0259",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.47,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ce02d450",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "437d5ee1",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.31,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b05c7880",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "48e2f016",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f9d7d945",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ac27ed2a",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "45c425b8",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3ed4ad2e",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e9facfc0",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.3,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "11abc382",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ee48d1fc",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6f2e7eeb",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1d0cff52",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1f18739f",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "fb8a1171",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f63413b4",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "56f06023",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9d5de17f",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e2261451",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4f97c9a2",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4aeff428",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "fbcffadd",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3711415b",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.3,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2f83d3ec",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d0de47f8",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "19152c63",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "afe278ad",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "15b24e49",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "bf88ffce",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "8cdfd8f4",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f245d91d",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.04,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d5df22ab",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "aa8fae09",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.04,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c2084f3d",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c3ccde1b",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "84fdcf4f",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.13,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "79190bca",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "78ea0195",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f2c1626d",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "30e0a8ad",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9a331e8d",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.13,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e4e83d61",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.02,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f3015666",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "27f89506",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.26,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "226dc977",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.13,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "89eb0a02",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ccca3740",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "59b1ffc6",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.04,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a53607a9",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3c715ccf",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c6be621c",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "69c2d6b9",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "42f13ef8",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "098011b8",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1f77c32c",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6f041051",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a665907c",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.49,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "de0d652c",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.32,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "180972b2",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c16376f5",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "92a745ed",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "010f5232",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "fc43735e",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5a6d68e9",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "167115fe",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3d73f2d7",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "48e827ac",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f344bdd8",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "69acf109",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "704e57a8",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "fd821bab",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e9cd508e",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9751d13a",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "34dd7437",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2bf4fdc3",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.13,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0e9657f4",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "30ae8f89",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.21,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2904337a",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "128b7a07",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4f0c608a",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "df548863",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d59f2df6",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b41a434c",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5d3c0d6f",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "87a8445d",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2a7dbc4d",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.04,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3a724b42",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5f6bbd22",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "281a8138",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "929481fa",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d5334b76",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "89a2cef0",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "976d8c46",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "785232b2",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.09,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d6f17f9f",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f778301f",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "dd3f3fbb",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5c9c25f1",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "41befa4a",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "28178cca",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "99aaa738",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6945731a",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "31dfcbb6",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9caa5b12",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.09,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "523b6adb",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "90cbdc96",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a1c16a0e",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3d7c292c",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f5eaeab7",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "54da97ac",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "eeb79e42",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.09,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "13ebae5f",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.04,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f4a01222",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "98c667cf",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "75f856e3",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e7c9a1af",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "59fc0221",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.3,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3a89ef10",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "8884253c",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.26,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "49003701",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ef9414e9",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b16599cb",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.3,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4ebb0d46",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "fc1091ac",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "fcae1e20",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.22,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "093947a4",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "58ffe738",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "174dc9a6",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "44dbb443",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c7a46c0f",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2610bc7b",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0cbd41bf",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1f7f2372",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "26427840",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "70cdbe50",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a1c5587c",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "90052734",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ccf53393",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a24ddf1a",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.04,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9aad4e1b",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b5d1e74e",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "bf3b4b3a",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f10741b0",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4fe18fc4",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4fc5884c",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "97e9c3ae",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d4148323",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b28d9ace",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "76b3c92c",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a0eab30c",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.32,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c74cfe92",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.3,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "96db04dc",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "666f26e0",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.21,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4651cf88",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.26,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "aebc73e2",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.27,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "42885138",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "684aa72b",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e2e47afc",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4b6ad934",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2bf2b5e3",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "312afe02",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0e807a89",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d83340ee",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.31,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "73f5e7d9",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.49,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "bc0f5d2c",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.21,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "72824af4",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ac93a326",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9b4f98cc",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "69970c72",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c8810dba",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.34,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "abe9b9ad",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c8c6cde2",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a59bbc36",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0530318f",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.3,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "7906ad7e",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "62df4520",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a4989b4a",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "13cb5ced",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ac3bf7bd",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d487c87e",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4557892a",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a26341c3",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6a685adc",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.44,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "24fb6950",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "80e12c33",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ba4f59ec",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.27,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5f3cf6c9",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "078cfa43",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f71fd717",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "92b2cbb3",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "65bc0e61",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0a5bb318",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0e82b1c0",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "65a260e9",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "bbab03d8",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a962840b",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6c2b655f",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6b02c27b",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "bbdbf6ac",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5c921158",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "48c2a9f9",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "175046cd",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "54e5aed2",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "7fa8335f",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "fff68ecd",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "fcf76753",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "61248132",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "7ba72ed6",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9007f546",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.27,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a1093f11",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "db272a54",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1e27380e",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d9efdb19",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e1909110",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "59f320ca",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "503a484a",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c28bd9d1",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.21,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "bf77542e",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "53e54457",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6774b6af",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "17f20483",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "95ec84ea",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "091156c3",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.28,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "932791a1",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "db5bb6fa",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "024aa62c",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "485e6688",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.26,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a5ef9613",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "11968ff5",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0d4fcd7e",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.32,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9b331849",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "63dad0fb",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b7b1228a",
+    "topic": "respiratory",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b6ebcfbc",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "034fe032",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.27,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "18736987",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.3,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6a6321ac",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0cc1c193",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.39,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "797db4f8",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "fc0c74d4",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4e8ffb55",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "46499d10",
+    "topic": "respiratory",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1aa53d21",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "231956da",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "067ba1c6",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e8e5bd41",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f70e99c6",
+    "topic": "respiratory",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f2d0eec6",
+    "topic": "respiratory",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d234bbd2",
+    "topic": "respiratory",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0a1790bd",
+    "topic": "respiratory",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4b26ec4b",
+    "topic": "respiratory",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.3,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "be685420",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "96a8dd82",
+    "topic": "respiratory",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "db489355",
+    "topic": "respiratory",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c3cfa010",
+    "topic": "respiratory",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0b4e6953",
+    "topic": "respiratory",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1d68d28a",
+    "topic": "respiratory",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "db6b4a8d",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d43f38d6",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a4a2fbc9",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a72a1e48",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "91519517",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "21b200c1",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.09,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2de366f6",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "77469eaa",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f42ea64a",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0ac28fe0",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "252fe48b",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.09,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2ab594a0",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e6d185ec",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e624955d",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.39,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0550bd78",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.26,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ee9b34f0",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c9eb7058",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "dda7b807",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.21,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f7c76788",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "645c828c",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e95fcf99",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "10047068",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0d2a60fb",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d4b0c22f",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "625f8adf",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "51647351",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "29d026ff",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.21,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1c21eb93",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.27,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b21f4449",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6d7b4748",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "96f1daa4",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a0470ca7",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "446be38d",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b345e938",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2f6e88a6",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "187c9b3c",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "bb7577c5",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1b311145",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c54e912a",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a995a172",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a26ab5b1",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "fe587f62",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5cd44e29",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "42eba8df",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e3d41879",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.34,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9d581902",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "154b1bcd",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e326e418",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "42ab7ae3",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b7060f84",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2650598c",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "60b87f58",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "cae51b07",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b240e2e7",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "467ecabf",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4d04f923",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.22,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c212cd43",
+    "topic": "respiratory",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9d94d3e9",
+    "topic": "respiratory",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.32,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0c296f82",
+    "topic": "respiratory",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "264557a0",
+    "topic": "respiratory",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6fd145dd",
+    "topic": "respiratory",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.26,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "829640be",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e9e42e0d",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.23,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "dec50197",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "8def1534",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c911301e",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.09,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "96b8cc6a",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "148ae341",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.27,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ec4dd84d",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "85493837",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.04,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "298f894a",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.02,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d0c0ca59",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c2f2c57c",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d8e80e76",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6a28bb2d",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.34,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1d46ad76",
+    "topic": "respiratory",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d40c4c24",
+    "topic": "respiratory",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.09,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "db5a64cd",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e0977bdc",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a8889815",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f4004e4b",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2a2d314c",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "49202ec9",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d8f2e08e",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a6084455",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "34522e00",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "bd99bb81",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.3,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "997f7e5a",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0c415895",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.21,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6bff0539",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.39,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "cfb0019e",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "170cb99f",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f174bf0d",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "df09a462",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.3,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "01d83829",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4cf5c814",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "8918cd75",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4d2af042",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f9146315",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2c4b512a",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "85dd5ab6",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0f970b08",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "cff7ddb8",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.33,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "95ac8a98",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1e4934c8",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5f12b654",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "40235e52",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.13,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f459ca86",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "7ca5adce",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3a0d184b",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e8049cb3",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "56b28472",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4ec7d20e",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e3a9d324",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9f8aa0eb",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d2af60c2",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2bc0fadd",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.34,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "8291f39e",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5ebda8fe",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "7156776c",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5181a5b0",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.21,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c6d533bd",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "599b92d1",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "75efefe5",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ec857d29",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c613d7ef",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.03,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "7e0cd480",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "906cb13e",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ffadd664",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c3971185",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "13142634",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "af68ec24",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.03,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d931ea8e",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "7c2b2492",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "cb9ce031",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "bda8a13f",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c7a66133",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2ed5a7ee",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "85a102dd",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d14e5887",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5cb8059e",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "622d675e",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "26d5e47b",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5c266b46",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5427e576",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b1f060c6",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e7dee9f6",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "8dc68ad1",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4cccb914",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "85e30c6a",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9c5588a9",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ba84200e",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a451ff37",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2b0ad171",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "be1febf6",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.26,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "47924925",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "8e21030d",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "8036ecf8",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e004ef6c",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c314cf5f",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "46a57f5b",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "28c267a5",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "098e0010",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.34,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0ec31b68",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c26f1eb6",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.21,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c79655a3",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "29057ca8",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9a8859ea",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "cda8fc1b",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.3,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6d42a22a",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "499c6ed8",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.39,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f1d7e5a5",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a7d6a027",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "06cae574",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0d661538",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5dc05452",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "7ba8ad76",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5d55b3a3",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "fd9ce52b",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1c934316",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6d633b75",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d3a0ad4a",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "81cbed7f",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4a064c4f",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.28,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0c08ab91",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0634e98e",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "8ce49e20",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5e8ed5f6",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2e98673e",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.31,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "02981b55",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "fdb9c080",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a86c6eaf",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.26,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b456fde1",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2df3ecee",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e6306bac",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c22ce068",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.27,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0157b60e",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9a0cbae5",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b5a24063",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6dd716ea",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "748e3a1f",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "693e272a",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3f931897",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1f0a5c2f",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.03,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "fd81f87c",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1028fb2b",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.13,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5e7fc05c",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "30ab6fd1",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "02f08401",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b895d8e5",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c2aa8e0f",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5af22846",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "916c262e",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "7f326c3a",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4b568062",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6d04d1e6",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3470c639",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.21,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "db496788",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "7d03e76f",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e481b117",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6ea751b8",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.34,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e0a95944",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b2a3b65d",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0287f4b1",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a2a16b18",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.34,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "05761be5",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a93b6817",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2b94687d",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.13,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "bca15e08",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "78c58452",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.21,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "71599ee9",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.31,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c839aa1c",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "72e9e3a0",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2dce1426",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "31c22246",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "27e976a8",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "72089347",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "74f70dce",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "33ea11d3",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4451d1ce",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "373c6672",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b6c3bae8",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "cf23fbab",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.13,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ccd99b5b",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0cee6f74",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.33,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "bade16a1",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "939fc9fa",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4644db78",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5574c827",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6190592b",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "78d5bbd1",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "28e34c5a",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d4978c5d",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d0e45414",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.34,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9194462a",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2395fa34",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3def6759",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "72314dd9",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b5c2c8e8",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1d524ec8",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "973b73ec",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.13,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "7d09164c",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d33e7b08",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c97983f9",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.03,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "82e0904a",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e92a9fa4",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.04,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3c4c6f1f",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c84e2add",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c0648042",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1b442702",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a74638f5",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.13,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "585f6a34",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "323a1b44",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e7ef3cf7",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "45cd5f63",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "09bf8686",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "da5e1b58",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "255810ee",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3fbe1c36",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "357c51a4",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4dc160ab",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.13,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "25405dd2",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b98e9891",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.09,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "aa047169",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b31f008c",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.02,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5f7f6412",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "eece71d8",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "94687b95",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0a375ecb",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.13,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b788b52f",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "13b1742c",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "13f3ba70",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "36fdc46a",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0c13cda4",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "8871aebe",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4292bab6",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "722c851d",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5df382a2",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.22,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c18c79bd",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4444521f",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.34,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a4a5cfaf",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "63da963f",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.21,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "bc4bcd82",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "91be0070",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.32,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "28144772",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1ec7ac06",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6f8670c4",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ce1aaeac",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ad5efd0c",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9ebc10d6",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "fdb29ef1",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.3,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e2696407",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "70a51114",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f04a6181",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.3,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a219049f",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "18029d0f",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e11103df",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4e7d4fb8",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b5ffd49b",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3a832ab6",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "42c3f00e",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "627f0129",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "acd2817c",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "eb2f4f85",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "bc776b52",
+    "topic": "steroids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "117d250e",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d04ca2cb",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4b799d97",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "758a5c87",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "7646fa61",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c28787d9",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9a65ebd4",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "29c0864c",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1aad7a4f",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.39,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "8357f06c",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ebe5e8ca",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "023fc428",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f606671e",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.35,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "7fa4b54b",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3a24109e",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.13,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "de3671ae",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4a58e9c9",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "fe40470b",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b4dbb9d3",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "8e814c1c",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "efea20d1",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9407f22f",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f989f29b",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e4ddbd2f",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ce8c4b44",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "daba25cc",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.5,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "8bdfca17",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.34,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "27f14fef",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "156fd1fe",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "476786f8",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3db8d4fe",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9f9a1c78",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4c75f9a4",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0bef89e1",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "29a2145c",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "fe7a1d30",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "238919c2",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "04d1163a",
+    "topic": "autacoids",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ebf2023b",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2bcb02bf",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "192319df",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.34,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b432beea",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4d354378",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e07147bc",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "7dd59c25",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.21,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0b34ded6",
+    "topic": "inflammation",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3d0463ab",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "cde68788",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.18,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1ad480dc",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "357ad304",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "fabec2b1",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "18e93e74",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.27,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "bfce770e",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e4a19516",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.22,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1ceb1f4f",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.28,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3bf028d3",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "69c6770e",
+    "topic": "antimicrobials",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.21,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c2540dd8",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ac386e5c",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1391445e",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.32,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6473b1e0",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.21,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "af6b6609",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9809b208",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ec3b007a",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ecfacd2c",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f8c13c02",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.04,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "7e8c44dd",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.34,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "829d3502",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4bc15875",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4152e909",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4b4d291c",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3e6ca179",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "479f2fe8",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4f035918",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.26,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c4e475cb",
+    "topic": "genomics",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "f50e3555",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "7f80bdfe",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.22,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "cfe937d4",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6083fac2",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e05334da",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5769218c",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "82291221",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6a6b48ff",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1439f4b1",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "cd7b8977",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b3c682e6",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "fc723f38",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.29,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d1800775",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "73ce06e9",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.15,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9eb9e66c",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3c0811f5",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "df082c9a",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "3a7e6490",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.22,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a50041b5",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "a95b3634",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "61443c00",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.03,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1066e42d",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.04,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ed6889f4",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b48006d3",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6d3c88e8",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.39,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "59f01cbb",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c6d402b4",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "130287e0",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "bccc3aba",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "350e435d",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.1,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1a2e22c4",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "0b391e85",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d6424ed5",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "2816b5fb",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b8332b37",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d7c9d388",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c86ce199",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.16,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "593b6680",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.34,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "851b95fe",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b68dedfa",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "6b4539fb",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.27,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "28e5a01a",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "5b967b2a",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "9718b1cd",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.19,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "41097047",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "b8a1b4e7",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "97ac15c6",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "866c819b",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "c3eb9414",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "bd211ccd",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e4257ae6",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.05,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "d2e27e96",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "08828575",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.06,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "1b1097cf",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.2,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "11161b96",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.09,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "010e44cd",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "86c81461",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.27,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "75ed8171",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.08,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "517733e2",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "7d0843ca",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "01971c83",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.17,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "e7aeeee8",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "ba62099f",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.14,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "963c1ccd",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.07,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "88beaa84",
+    "topic": "endocrine",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.12,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "4334d919",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.24,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   },
+   {
+    "id": "34f30d30",
+    "topic": "cns",
+    "best": "hb3pharm2-lipids",
+    "coverage": 0.11,
+    "skipped": "Pharmacology II topic with no lecture deck yet: it stays in the past paper and By topic, and is to be taught when the slides arrive."
+   }
+  ],
   "bmc": [
    {
     "id": "1te2hkg",

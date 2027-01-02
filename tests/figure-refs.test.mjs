@@ -8,11 +8,13 @@ const { MICRO_FIGURE_REFS } = await import('@/data/micro-figure-refs');
 const { illustrationsFor } = await import('@/data/illustrations');
 const { lessonBody } = await import('@/data/hb2-study');
 const { parseRich, plainText } = await import('@/data/legacy-questions');
+const { easyLesson } = await import('@/data/easy-reading/index');
 const { publishedTopics } = await import('@/data/curriculum');
 
 const refs = (...pairs) => pairs.map(([phrase, number]) => ({ phrase, number }));
 const fig = (number) => `<fig d="${number}"></fig>`;
-const micro = publishedTopics.filter((topic) => topic.section === 'Microanatomy').flatMap((topic) => topic.lessons);
+const microTopics = publishedTopics.filter((topic) => topic.section === 'Microanatomy');
+const micro = microTopics.flatMap((topic) => topic.lessons);
 const strings = (value) => (typeof value === 'string' ? [value] : Array.isArray(value) ? value.flatMap(strings) : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : []);
 
 // The section's words never mention the tissue in this picture (mucous connective tissue).
@@ -38,11 +40,18 @@ describe('small picture numbers', () => {
     assert.equal(plainText(`a${fig('2.1')} b`), 'a b');
   });
 
-  it('find every phrase, and cover every Microanatomy picture', () => {
+  it('stand after words that stand alone ("^$")', () => {
+    const list = refs(['Basal^$', '1.1']);
+    assert.equal(addFigureRefs('Basal cells', list), 'Basal cells');
+    assert.equal(addFigureRefs('<b>Basal</b>', list), `<b>Basal</b>${fig('1.1')}`);
+  });
+
+  for (const easy of [false, true]) it(`find every phrase, and cover every Microanatomy picture${easy ? ' (Easy reading)' : ''}`, async () => {
     const lost = [];
     const ids = new Set(micro.map((lesson) => lesson.id));
     for (const id of Object.keys(MICRO_FIGURE_REFS)) assert.ok(ids.has(id), `${id} is a Microanatomy lesson`);
-    for (const lesson of micro) {
+    for (const topic of microTopics) for (const usual of topic.lessons) {
+      const lesson = easy ? await easyLesson(topic.id, usual) : usual;
       const files = new Set();
       const { sections } = lessonBody(lesson);
       lesson.chunks.forEach((chunk, index) => {
@@ -55,7 +64,7 @@ describe('small picture numbers', () => {
           const number = picture.label.replace('Figure ', '');
           if (!drawn.includes(number) && !UNMENTIONED.some((file) => picture.src.includes(file))) lost.push(`${lesson.id} ${picture.label} ${picture.src} has no number in the words`);
         }
-        const all = figureRefsFor(lesson.id, pictures);
+        const all = figureRefsFor(lesson.id, pictures, easy);
         for (const text of texts) addFigureRefs(text.replace(/<fig d="[^"]+"><\/fig>/g, ''), all);
         for (const ref of all) if (!ref.found) lost.push(`${lesson.id} §${index + 1}: "${ref.phrase}" is not in the section`);
       });

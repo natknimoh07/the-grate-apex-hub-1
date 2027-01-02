@@ -36,6 +36,7 @@ import { cleanMedia, optimized, safeUrl, uploadMedia, uploadVoiceNote } from '@/
 import { CHAT_SAVED_ONLY_MESSAGE, chatProblem, ChatServerError, isChatOutage } from '@/data/chat-problems';
 import { chatDb, chatReady, CHAT_ON_GRATE_APEX_6, serverChat, whenChatReady } from '@/data/chat-home';
 import { FEED_ON_GRATE_APEX_7, feedDb, feedReady, feedSyncSoon, serverFeed } from '@/data/feed-home';
+import { tellFeeds } from '@/data/feed-changes';
 import { FEED_PAGE } from '@/data/question-reel-rules';
 import { friendshipEnded } from '@/data/friendship-ended';
 import { emailContentReport } from '@/data/admin-tools';
@@ -589,13 +590,13 @@ export async function createCommunityPost(
     ...(uploaded.length ? { media: uploaded } : {}),
     ...(stump ? { stump: { qid: stump.qid, note: stump.note.slice(0, 200) } } : {}),
   });
-  return {
+  return shownAtOnce({
     id: postId, author_id: me.uid, author_name: me.username, body: uploaded.length && MEDIA_ONLY_TEXT.includes(text) ? '' : text.trim(), media_path: null,
     media_type: uploaded[0]?.t ?? null, media_url: uploaded[0]?.url ?? null, media_list: mediaList(uploaded),
     reshared_post_id: resharedPostId ?? null, created_at: new Date().toISOString(), reactions: 0, comments: 0, reshares: 0, my_reaction: null,
     stump: stump ?? null,
     visibility: visibility === 'friends' ? 'friends' : 'everyone',
-  };
+  });
 }
 
 /**
@@ -621,14 +622,14 @@ export async function createPollPost(poll: PollDef, _visibility: 'everyone' | 'f
     visibility: visibility === 'friends' ? 'friends' : 'everyone',
     poll: { q: poll.q, opts: poll.opts, multi: poll.multi, anon: poll.anon },
   });
-  return {
+  return shownAtOnce({
     id: postId, author_id: me.uid, author_name: me.username, body: text, media_path: null,
     media_type: null, media_url: null, media_list: [],
     reshared_post_id: null, created_at: new Date().toISOString(), reactions: 0, comments: 0, reshares: 0, my_reaction: null,
     stump: null,
     poll: { ...poll, counts: poll.opts.map(() => 0), total: 0, voters: poll.anon ? null : {}, names: {} },
     visibility: visibility === 'friends' ? 'friends' : 'everyone',
-  };
+  });
 }
 
 /** A post whose only content is a voice note (up to two minutes). */
@@ -659,13 +660,13 @@ export async function createVoicePost(
     visibility: visibility === 'friends' ? 'friends' : 'everyone',
     media,
   });
-  return {
+  return shownAtOnce({
     id: postId, author_id: me.uid, author_name: me.username, body: text, media_path: null,
     media_type: null, media_url: null, media_list: mediaList(media),
     reshared_post_id: null, created_at: new Date().toISOString(), reactions: 0, comments: 0, reshares: 0, my_reaction: null,
     stump: null,
     visibility: visibility === 'friends' ? 'friends' : 'everyone',
-  };
+  });
 }
 
 /**
@@ -725,6 +726,13 @@ export async function deleteCommunityPost(postId: string) {
   // Before the 2026-11-10 rules are published the private part can't be touched: delete the post alone.
   await batch.commit().catch(() => deleteDoc(doc(feedDb, 'posts', postId)));
   privateWords.delete(postId);
+  tellFeeds({ kind: 'removed', id: postId });
+}
+
+/** Every open feed shows my new post at once (data/feed-changes.ts). */
+function shownAtOnce(post: CommunityPost): CommunityPost {
+  tellFeeds({ kind: 'made', post });
+  return post;
 }
 
 /**

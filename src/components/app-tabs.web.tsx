@@ -21,7 +21,7 @@ import { SidePanelHost } from '@/components/side-panel';
 import { SidebarResizeHandle, useSidebarWidth } from '@/components/sidebar-resize';
 import { useTabBarLocked } from '@/components/tab-bar-visibility';
 import { MenuLogoCard } from '@/components/menu-logo-card';
-import { setSideMenuRoom } from '@/components/side-panel-store';
+import { setRailRoom, setSideMenuRoom } from '@/components/side-panel-store';
 import { useTabBarMode, useSidebarOpen } from '@/data/navigation-settings';
 import { useExperience } from '@/hooks/use-experience';
 import { pageHistoryRouter } from '@/lib/page-history';
@@ -114,6 +114,9 @@ export default function AppTabs() {
   const menuRoom = docked && canStayOpen && sidebarOpen ? menuWidth : docked ? COLLAPSED_WIDTH : 0;
   const extraRoom = Math.max(0, menuRoom - COLLAPSED_WIDTH);
   useLayoutEffect(() => { setSideMenuRoom(extraRoom); }, [extraRoom]);
+  // Only the slim menu is see-through; a menu kept open has a surface of its own.
+  const railRoom = useRail && !originals && menuRoom === COLLAPSED_WIDTH ? COLLAPSED_WIDTH : 0;
+  useLayoutEffect(() => { setRailRoom(railRoom); }, [railRoom]);
 
   return (
     <View style={styles.shell}>
@@ -134,6 +137,9 @@ export default function AppTabs() {
         <View style={styles.tabs}>
         {/* Only where the logo really does it: a laptop or tablet with the menu always visible. */}
         {useRail && canStayOpen && (originals ? !originalAutoHide : docked) ? <MenuLogoCard /> : null}
+        {/* The navigator clips its pages, so it starts at the window's left edge, behind the slim
+            menu, and each page is given the same room back (scene's paddingLeft). */}
+        <View style={[styles.tabs, { marginLeft: -railRoom }]}>
         <Tabs
           // One entry per visit, in step with the browser's Back (lib/page-history.ts).
           backBehavior="fullHistory"
@@ -152,7 +158,7 @@ export default function AppTabs() {
             lazy: true,
             freezeOnBlur: true,
             // Screens are transparent so the atmosphere shows through.
-            sceneStyle: styles.scene,
+            sceneStyle: [styles.scene, { paddingLeft: railRoom }],
             // Web tab transitions are JavaScript-driven; skip the fade so it
             // cannot compete with page rendering or delay a tap response.
             animation: 'none',
@@ -212,7 +218,9 @@ export default function AppTabs() {
           <Tabs.Screen name="learn/tutor" options={{ href: null }} />
           <Tabs.Screen name="learn/chat" options={{ href: null }} />
           <Tabs.Screen name="learn/notes" options={{ href: null }} />
+          <Tabs.Screen name="learn/written" options={{ href: null }} />
         </Tabs>
+        </View>
         </View>
         {/* Ask AI (and any other docked panel) on the right, like Ask Gemini in Chrome. */}
         {isAuthRoute || isWidgetRoute ? null : <SidePanelHost />}

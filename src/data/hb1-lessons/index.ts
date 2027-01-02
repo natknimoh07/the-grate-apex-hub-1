@@ -11,9 +11,11 @@
 // question bank (public/curriculum/<course>.json, one set per lesson), so practice,
 // review, Apex and battles find them; `pastTopics` adds the course's past questions on
 // the topic (their `tp`) to the lesson's practice. tests/hb1-lessons.test.mjs checks it.
-import type { BankQuestion } from '@/data/legacy-questions';
+import { easySections, plainBlocks, plainMarkup } from '@/data/easy-reading/class-lessons';
+import { plainText, type BankQuestion } from '@/data/legacy-questions';
 import type { LegacyExtras, LegacyLessonBody, LegacyLessonMeta, LegacySection } from '@/data/legacy-study';
 
+import { HB3_LESSONS } from '@/data/hb3-lessons';
 import { bmcAlkanes } from '@/data/hb1-lessons/bmc-alkanes';
 import { bmcAldehydes, bmcKetones } from '@/data/hb1-lessons/bmc-aldehydes-ketones';
 import { bmcStereochemistry } from '@/data/hb1-lessons/bmc-stereochemistry';
@@ -184,6 +186,8 @@ export type Hb1QuizItem = [question: string, right: string, wrong: [string, stri
 export type Hb1Lesson = {
   /** `<course>-<name>`: the part before the first "-" is the course id. */
   id: string;
+  /** Only when the lesson is listed under another course than its id says (it was moved; the id stays, so progress is kept). */
+  course?: string;
   order: number;
   title: string;
   summary: string;
@@ -207,6 +211,8 @@ export type Hb1Lesson = {
 };
 
 export const HB1_LOCAL_LESSONS: Hb1Lesson[] = [
+  // HB3 lessons (data/hb3-lessons/) use the same shape; they join the list here.
+  ...HB3_LESSONS,
   // Basic Medical Chemistry in teaching order, one functional group per lesson (owner, 2026-11-03);
   // bmc-01 to bmc-05 rewrite the database lessons with the same ids.
   bmcAlkanes, bmcAlkenes, bmcAlkynes, bmcAromatics, bmcAlkylHalides, bmcAlcohols,
@@ -237,7 +243,8 @@ export const HB1_LOCAL_LESSONS: Hb1Lesson[] = [
   // So are the pictures drawn for the other courses (place-pictures.ts).
 ].map(withBmcPictures).map(withDrawnPictures);
 
-const courseOf = (lesson: Hb1Lesson) => lesson.id.split('-')[0];
+/** The course a lesson is listed under: its own `course`, else the one its id starts with (ids never change, so progress is kept). */
+export const courseOf = (lesson: Hb1Lesson) => lesson.course ?? lesson.id.split('-')[0];
 
 /** The lesson's quiz in the question bank's format (the answer's place is spread over A–D). */
 export function hb1QuizQuestions(lesson: Hb1Lesson): BankQuestion[] {
@@ -249,17 +256,18 @@ export function hb1QuizQuestions(lesson: Hb1Lesson): BankQuestion[] {
   });
 }
 
+/** What lists and headers show. Titles and summaries are written with <i>…</i> and shown as plain text, so the tags come off here. */
 export function hb1LessonMeta(lesson: Hb1Lesson): LegacyLessonMeta {
   return {
     id: lesson.id,
     course: courseOf(lesson),
     order: lesson.order,
-    title: lesson.title,
+    title: plainText(lesson.title),
     sub: 'Guide',
     icon: '🧫',
-    summary: lesson.summary,
+    summary: plainText(lesson.summary),
     minutes: lesson.minutes,
-    sections: lesson.sections.map((section) => ({ id: section.id, title: section.title })),
+    sections: lesson.sections.map((section) => ({ id: section.id, title: plainText(section.title) })),
     qids: HB1_PRACTICE_IDS[lesson.id] ?? hb1QuizQuestions(lesson).map((question) => question.id),
     ptopics: lesson.pastTopics,
     psets: lesson.pastSets,
@@ -289,6 +297,15 @@ export function hb1LessonBody(lesson: Hb1Lesson): LegacyLessonBody {
   const body = { sections, extras: lesson.extras };
   bodies.set(lesson.id, body);
   return body;
+}
+
+/** The same page for Easy reading (Settings): `written` is the course's own text (data/easy-reading/classes/). */
+export function hb1EasyBody(lesson: Hb1Lesson, written: Record<string, string>): LegacyLessonBody {
+  const usual = hb1LessonBody(lesson);
+  const extra = usual.sections.slice(lesson.sections.length);
+  const sections = [...hb1ReadableSections({ id: lesson.id, sections: easySections(lesson.sections, written) }), ...extra];
+  const extras = usual.extras?.facts ? { ...usual.extras, facts: usual.extras.facts.map((group) => ({ ...group, lines: group.lines.map(plainMarkup) })) } : usual.extras;
+  return { sections: sections.map((section) => ({ ...section, blocks: plainBlocks(section.blocks) })), extras, usual };
 }
 
 export function hb1ReadableSections(lesson: Pick<Hb1Lesson, 'id' | 'sections'>): LegacySection[] {

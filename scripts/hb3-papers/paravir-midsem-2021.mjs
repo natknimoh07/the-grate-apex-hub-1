@@ -1,0 +1,32 @@
+// The virology mid-semester paper photographed off a projector screen while it was being gone through
+// ("Virology (Adu Sarkodie).pdf" and "virus 2-1.pdf": two sets of photos of the same document, whose
+// window title reads "Virology_Midsem_21"). In the paper's words. Questions 1 to 4 of its 18 are already in the
+// first virology paper with the same answers, so they are not asked twice. Where the edge of
+// the screen cut a word off (questions 13 and 14) it is completed from the sentence. No full key was
+// shown: the answers were worked out; where two options can both be defended both are right and the
+// note says why.
+const note = (text) => `Note on this question: ${text}`;
+
+const QUESTIONS = [
+  ['The genomes of the following viruses replicate in the nucleus of the host cell', ['HIV', 'Adenovirus', 'Respiratory syncitial virus', 'Poliovirus'], 1, note('both HIV and adenovirus are accepted. Adenovirus copies its DNA in the nucleus, and HIV, after reverse transcription in the cytoplasm, integrates and makes its new RNA genomes in the nucleus. Respiratory syncytial virus and poliovirus stay in the cytoplasm.'), 'virology-general', [1, 0]],
+  ['Concerning viruses', ['They replicate in a cell free environment', 'Possess both DNA and RNA', 'May contain their own enzymes', 'Always replicate in the nucleus of host cells'], 2, 'Some viruses carry enzymes such as reverse transcriptase or an RNA polymerase. A virus has one kind of nucleic acid and many replicate in the cytoplasm.', 'virology-general'],
+  ['Viruses differ from bacteria by', ['replicating by binary fission', 'Being bigger in size', 'Being obligate intracellular parasites', 'Being inhibited by antibiotics'], 2, 'Viruses are much smaller, do not divide in two, are not touched by antibiotics and replicate only inside cells.', 'virology-general'],
+  ['The following viruses transform cells', ['Adenoviruses', 'Papillomaviruses', 'Cytomegalovirus', 'Mumps virus'], 0, note('adenoviruses (in rodent cells) and papillomaviruses are the classic transforming viruses. Cytomegalovirus has only weak evidence and mumps virus does not transform cells.'), 'virology-general', [0, 1]],
+  ['The following viruses and routes of infection are correctly matched', ['Epstein Barr virus and gastro-intestinal tract.', 'Cytomegalovirus and the skin', 'Herpes simplex and the genitalia', 'Varicella zoster and blood transfusion'], 2, 'Herpes simplex (especially type 2) enters through the genitalia. Epstein Barr virus enters through the mouth and throat in saliva, and varicella zoster through the respiratory tract.', 'herpes'],
+  ['Regarding serological testing of hepatitis B infection:', ['HBsAg is usually detected before the onset of jaundice', 'The presence of anti-HBe antibody is a measure of greater infectivity', 'The presence of anti-HBc IgM indicates immunity to infection', 'All patients develop anti-HBs after natural infection'], 0, 'HBsAg appears during the incubation period. Anti-HBe marks lower infectivity, anti-HBc IgM marks recent infection and carriers never make anti-HBs.', 'hepatitis'],
+  ['The following are true of viruses', ['May be DNA, RNA, single or double stranded', 'Acyclovir is a treatment for all infections', 'All have a protein capsid and envelope', 'They release virions during cell lysis or budding'], 0, 'Genomes may be DNA or RNA, single or double stranded, and new virions leave by lysis or budding. Acyclovir works only against some herpesviruses and many viruses have no envelope.', 'virology-general', [0, 3]],
+  ['The following sexually transmitted viruses can give rise to cancers:', ['Varicella zoster virus', 'Epstein-Barr virus', 'Herpes simplex virus', 'Hepatitis B virus'], 3, 'Hepatitis B spreads sexually and causes liver cancer. Varicella zoster and herpes simplex are not accepted causes of cancer, and Epstein-Barr virus spreads mainly in saliva.', 'hepatitis'],
+  ['Infection with hepatitis D virus (HDV; delta agent) can occur simultaneously with infection with hepatitis B virus (HBV) or in a carrier of hepatitis B virus because HDV is a defective virus that requires HBV for its replicative function. The following serologic test can be used to determine if a patient with HDV is an HBV carrier:', ['HBsAg', 'HBc IgM', 'HBeAg', 'HBs IgM'], 0, 'A carrier has HBsAg lasting more than six months. IgM anti-HBc would point to a new infection acquired at the same time as HDV.', 'hepatitis'],
+  ['A nurse develops clinical symptoms consistent with hepatitis. She recalls sticking herself with a needle approximately 4 months ago while drawing blood from a patient. Serologic tests for HBsAg, antibodies to HBsAg, and hepatitis A virus (HAV) are all negative; however, she is positive for Hepatitis B IgM core antibody. The nurse', ['Does not have hepatitis B', 'Has hepatitis A', 'Is in the late stages of hepatitis B infection', 'Is in the window (after the disappearance of HBsAg and before the appearance of anti-HBsAb)'], 3, 'In the window period only IgM anti-HBc shows the recent hepatitis B infection.', 'hepatitis'],
+  ['Quantification of viral load is performed in infection due to', ['Hepatitis B virus', 'Hepatitis A virus', 'CMV', 'HSV-2 infection'], 0, note('viral load is measured for hepatitis B and also for cytomegalovirus (in transplant and other immunosuppressed patients), so both are accepted.'), 'hepatitis', [0, 2]],
+  ['Early infant diagnosis of HIV infection can be done via', ['HIV p24 antigen testing', 'HIV antibody testing', 'HIV gp 120 testing', 'HIV PCR'], 3, 'A baby carries its mother’s antibodies for many months, so the virus itself is looked for by PCR.', 'retro'],
+  ['This is an Alpha herpes virus', ['Varicella zoster virus', 'Epstein Barr Virus', 'HHV-7', 'HHV-8'], 0, 'The alpha herpesviruses are HSV-1, HSV-2 and varicella zoster.', 'herpes'],
+  ['Stimuli for the reactivation of latent herpetic infections include', ['Co-infection with plasmodium parasite', 'Long term use of cytotoxics', 'Prolonged antibiotic use', 'Concurrent infection with HSV-1 and HSV-2'], 1, note('long-term cytotoxic drugs reactivate herpesviruses by suppressing immunity, and malaria is also a well-known trigger (fever sores, and Epstein-Barr virus in malaria areas), so both are accepted.'), 'herpes', [1, 0]],
+];
+
+export const PARAVIR_MIDSEM_2021 = {
+  course: 'hb3paravir',
+  label: 'Virology mid-semester 2021',
+  source: 'Virology (Adu Sarkodie) (1).pdf, virus 2-1.pdf',
+  questions: QUESTIONS,
+};

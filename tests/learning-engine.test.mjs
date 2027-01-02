@@ -7,7 +7,7 @@ import test from 'node:test';
 
 import { builtTopics } from '@/data/topics';
 import { conceptKeyForItem, getConceptEntry, getQuestion, getQuestionsByIds, getTopicQuestions, publishedTopics } from '@/data/curriculum';
-import { HB1_LOCAL_LESSONS } from '@/data/hb1-lessons';
+import { HB1_LOCAL_LESSONS, hb1LessonMeta } from '@/data/hb1-lessons';
 import { HB1_PRACTICE_IDS } from '@/data/hb1-lessons/practice-ids';
 import { HB1_IDEAS } from '@/data/hb1-ideas';
 import { askableBankQuestion, bankIdeaQuestionIds, buildBankIdeas } from '@/data/learning/bank-ideas';
@@ -30,7 +30,7 @@ const answer = (questionId, correct, day, mode = 'practice') => ({ questionId, l
 test('every HB1 lesson with practice questions is an idea (rerun scripts/learning-index.mjs)', () => {
   for (const lesson of HB1_LOCAL_LESSONS) {
     if (!(HB1_PRACTICE_IDS[lesson.id] ?? []).length) continue;
-    assert.equal(HB1_IDEAS[lesson.id]?.[1], lesson.title, lesson.id);
+    assert.equal(HB1_IDEAS[lesson.id]?.[1], hb1LessonMeta(lesson).title, lesson.id);
   }
 });
 

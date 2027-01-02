@@ -26,7 +26,7 @@ import { withBoost } from '@/data/learning/powerups';
 import { XP_RULES } from '@/data/learning/xp-rules';
 import { HB1_PAPER_MOCKS, PAPER_MOCK_MINUTES, pickHb1PaperMock } from '@/data/paper-mock-rules';
 import { bankHasAll, bankQuestions, buildPractice, legacyCourse, lessonQuestionTest, loadLegacyBank, loadLegacyLessonList, toQuestion } from '@/data/legacy-study';
-import { shuffleSeeded } from '@/data/legacy-questions';
+import { shuffleSeeded, isPracticeOnly } from '@/data/legacy-questions';
 import { lessonSourceTest, modeSettings, modeTitle, parsePracticeMode, rotationPool } from '@/data/practice-modes';
 import { baseIdsOf, drawFromPool, inDrawOrder, loadSeenPools, markSeen, missedBaseIds, poolState, recallDraw, rememberDraw, rotationNote, savePoolState } from '@/data/question-rotation';
 import { getQuestionHistory } from '@/data/question-history';
@@ -207,6 +207,8 @@ function LegacyPracticeAttempt() {
         if (chosen.length) source = chosen;
       }
       if (before) source = source.filter((q) => !before.has(`legacy:${course.id}:${q.id}`));
+      // Extra practice (the CDC quizzes) is not exam material.
+      if (apex || practice.kind === 'mock') source = source.filter((q) => !isPracticeOnly(q.id));
       // Apex: no diagram questions (10 seconds is too short to read a picture).
       if (apex) source = source.filter((q) => q.kind !== 'input' && q.o?.length > 1 && q.a >= 0 && !q.img);
       if (source.length === 0) return fail(reviewIds ? 'Nothing to review here right now — well done.' : 'There are no questions here yet.');

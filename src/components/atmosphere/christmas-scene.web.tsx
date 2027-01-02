@@ -3,7 +3,7 @@ import { type CSSProperties, useEffect, useInsertionEffect, useRef, useState } f
 import { View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
-import { useLayoutWidth } from '@/components/side-panel-store';
+import { useLayoutWidth, useRailRoom } from '@/components/side-panel-store';
 import { isDesktopWidth } from '@/constants/theme';
 import { CHRISTMAS_ART as ART, christmasFeedScene } from '@/data/christmas-theme';
 
@@ -110,6 +110,8 @@ const savingData = () => typeof navigator !== 'undefined' && (navigator as Navig
 /** Santa's ride, behind the Feed's header. It scrolls away with the page and stops once out of sight. */
 export function ChristmasFeedScene() {
   useChristmasCss();
+  // Behind the slim menu too: centred on the window, not on the room beside the menu.
+  const railRoom = useRailRoom();
   const pageWidth = useLayoutWidth();
   const scene = christmasFeedScene(pageWidth);
   const reducedMotion = useReducedMotion();
@@ -148,7 +150,7 @@ export function ChristmasFeedScene() {
 
   const sides = scene.wide ? mask(SIDES) : null;
   return (
-    <div aria-hidden data-xmas="scene" style={{ ...middle(pageWidth), height: scene.height }}>
+    <div aria-hidden data-xmas="scene" style={{ ...middle(pageWidth), marginLeft: -(pageWidth + railRoom) / 2, height: scene.height }}>
       <div style={{ position: 'absolute', top: -scene.above, left: 0, right: 0, height: scene.pictureHeight, ...mask(MELT) }}>
         {scene.wide || !still ? <img src={scene.wide ? ART.valley.wide : ART.valley.phone} alt="" style={{ ...middle(scene.valleyWidth), ...(scene.softEnds ? mask(SIDES) : null) }} /> : null}
         {still ? (

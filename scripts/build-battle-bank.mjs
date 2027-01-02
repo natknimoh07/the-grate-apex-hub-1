@@ -31,7 +31,7 @@ const ROOT = new URL('../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, 
 const OUT = join(ROOT, 'public/battle-bank');
 
 // The original app's courses (the same list as LEGACY_COURSES in src/data/legacy-study.ts).
-const HB1 = ['biolchem', 'medgen', 'cellstruct', 'bmc', 'algebra', 'stats', 'commskills', 'compapp', 'biochemistry', 'physiology', 'anatomy', 'behavioural', 'entomology'];
+const HB1 = ['biolchem', 'medgen', 'cellstruct', 'bmc', 'algebra', 'stats', 'commskills', 'compapp', 'biochemistry', 'physiology', 'anatomy', 'behavioural', 'entomology', 'hb3micro', 'hb3path1', 'hb3comm1', 'hb3beh1', 'hb3path2', 'hb3beh2', 'hb3comm2', 'hb3haem', 'hb3paravir', 'hb3pharm1', 'hb3pharm2'];
 
 const LEVEL = { introductory: 'easy', intermediate: 'medium', advanced: 'hard' };
 const ORDER_WORDS = /\b(all|none|both|neither) of the (above|following)|\b(a|b|c|d) (and|&) (b|c|d|e)\b|^all the above|^none of the above/i;
@@ -142,11 +142,12 @@ export function buildBattleBanks() {
     const titles = new Map();
     const questions = [];
     for (const set of source.sets) {
+      if (set.id.startsWith('cdc')) continue; // extra practice only (the CDC quizzes)
       for (const q of set.questions) {
         // The original labels: `tp` on HB1 papers is for Apex High Yield → By topic
         // (scripts/sort-hb1-past-questions-by-topic.mjs) and only covers the papers.
         const tag = q.t?.trim() || 'general';
-        if (!titles.has(tag)) titles.set(tag, tag === 'general' ? 'Other / general' : tag);
+        if (!titles.has(tag)) titles.set(tag, tag === 'general' ? 'Other / general' : plainText(tag)) /* the id keeps the bank's own label */;
         const item = fromBank(q, tag, set.id);
         if (item) questions.push(item);
       }

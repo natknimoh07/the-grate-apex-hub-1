@@ -5,6 +5,7 @@ import { emphasisColor } from '@/data/emphasis';
 import { figureNumber } from '@/data/figure-refs';
 import { flowBlocks } from '@/data/picture-flow';
 import { webStyle } from '@/components/ui/web';
+import { FactCards, FlowChart, KeyFacts, QuestionsAnswered, Remember } from '@/components/learning/reading-shapes';
 import { FigureExplorer } from '@/components/learning/figure-view';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { Linking, Platform, ScrollView, StyleSheet, type TextStyle, View, type ViewStyle } from 'react-native';
@@ -15,7 +16,7 @@ import { Interactive } from '@/components/ui/interactive';
 import { Text } from '@/components/ui/text';
 import { Fonts, Type, type ThemeColors } from '@/constants/theme';
 import { type Block, loadLegacyImage, parseRich, plainText, type Run } from '@/data/legacy-study';
-import { tableColumnWidths } from '@/data/table-layout';
+import { fitsBeside, tableColumnWidths } from '@/data/table-layout';
 import { useExperience } from '@/hooks/use-experience';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
@@ -171,13 +172,16 @@ function Figure({ block }: { block: Extract<Block, { k: 'fig' }> }) {
   );
 }
 
+/** A cell with its small picture numbers as letters, so its column leaves room for them. */
+const withNumbers = (cell: string) => cell.replace(/<fig d="([^"]+)"><\/fig>/g, '$1');
+
 /** A lesson table whose columns share the reading width (data/table-layout.ts); it scrolls sideways only when they cannot fit. */
 export function LessonTable({ head, rows }: { head: readonly string[]; rows: readonly { c: readonly string[] }[] }) {
   const styles = useThemedStyles(createStyles);
   const [available, setAvailable] = useState(0);
   const count = Math.max(head.length, ...rows.map((row) => row.c.length));
   const widths = useMemo(() => {
-    const columns = Array.from({ length: count }, (_, k) => [head[k] ?? '', ...rows.map((row) => row.c[k] ?? '')].map((cell) => plainText(cell)));
+    const columns = Array.from({ length: count }, (_, k) => [head[k] ?? '', ...rows.map((row) => row.c[k] ?? '')].map((cell) => plainText(withNumbers(cell))));
     // The table's 1 px border on each side.
     return tableColumnWidths(columns, available - 2);
   }, [head, rows, count, available]);
@@ -196,7 +200,8 @@ export function LessonTable({ head, rows }: { head: readonly string[]; rows: rea
           <View style={[styles.tr, styles.thRow]}>
             {head.map((h, j) => (
               <View key={j} style={[styles.cell, { width: widths[j] }, j === count - 1 && styles.cellLast]}>
-                <Rich x={h} style={styles.th} />
+                {/* Already bold: a bold word's own colour would be lost on the blue (data/emphasis.ts). */}
+                <Rich x={h.replace(/<\/?b>/g, '')} style={styles.th} />
               </View>
             ))}
           </View>
@@ -223,7 +228,7 @@ function tone(colors: ThemeColors, name?: string) {
 }
 
 type IllusBlock = Extract<Block, { k: 'illus' }>;
-const toIllustration = (b: IllusBlock) => ({ src: b.src, width: b.w, height: b.h, caption: b.cap, credit: b.credit, sourceUrl: b.url, label: b.num, note: b.note, licenseUrl: b.lic, realSpecimen: b.real });
+const toIllustration = (b: IllusBlock) => ({ src: b.src, width: b.w, height: b.h, caption: plainText(b.cap), credit: b.credit, sourceUrl: b.url, label: b.num, note: b.note && plainText(b.note), licenseUrl: b.lic, realSpecimen: b.real });
 
 /**
  * A section's blocks, set like a textbook page (owner, 2026-12-26): on wide web screens a picture sits at the
@@ -267,6 +272,15 @@ function RevealBlock({ title, blocks }: { title: string; blocks: readonly Block[
   );
 }
 
+/** Starts below the picture, with the whole width. */
+const underPicture = webStyle({ clear: 'both' });
+/** A table that is too big to sit beside a picture. Its heading goes under the picture with it. */
+function needsWidth(block?: Block): boolean {
+  if (block?.k !== 'table') return false;
+  const count = Math.max(block.head.length, ...block.rows.map((row) => row.c.length));
+  return !fitsBeside(Array.from({ length: count }, (_, k) => [block.head[k] ?? '', ...block.rows.map((row) => row.c[k] ?? '')].map((cell) => plainText(cell))));
+}
+
 function BlockList({ blocks, wraps }: { blocks: readonly { block: Block; beside: boolean }[]; wraps: boolean }) {
   const styles = useThemedStyles(createStyles);
   // Originate: lesson text is set in Source Serif, like a textbook (docs/design-system.md).
@@ -279,7 +293,7 @@ function BlockList({ blocks, wraps }: { blocks: readonly { block: Block; beside:
           case 'p':
             return <Rich key={i} x={b.x} style={serif ? [b.lede ? styles.lede : styles.p, serif] : b.lede ? styles.lede : styles.p} />;
           case 'h':
-            return <Rich key={i} x={b.x} style={b.l === 3 ? styles.h3 : styles.h4} />;
+            return <Rich key={i} x={`<b>${b.x.replace(/<\/?b>/g, '')}</b>`} style={[b.l === 3 ? styles.h3 : styles.h4, wraps && needsWidth(blocks[i + 1]?.block) && underPicture]} />;
           case 'ul':
             return (
               <View key={i} style={[styles.list, wraps && wrapPieces]}>
@@ -294,8 +308,20 @@ function BlockList({ blocks, wraps }: { blocks: readonly { block: Block; beside:
                 ))}
               </View>
             );
+          case 'flow':
+            return <View key={i} style={wraps ? wrapPieces : null}><FlowChart steps={b.steps} /></View>;
+          case 'facts':
+            return <View key={i} style={wraps ? wrapPieces : null}><FactCards cards={b.cards} /></View>;
+          case 'qa':
+            return <View key={i} style={wraps ? wrapPieces : null}><QuestionsAnswered items={b.items} /></View>;
+          case 'keys':
+            return <View key={i} style={wraps ? wrapPieces : null}><KeyFacts rows={b.pairs} /></View>;
+          case 'remember':
+            return <View key={i} style={wraps ? wrapPieces : null}><Remember x={b.x} /></View>;
           case 'table':
-            return <LessonTable key={i} head={b.head} rows={b.rows} />;
+            return wraps && needsWidth(b)
+              ? <View key={i} style={underPicture}><LessonTable head={b.head} rows={b.rows} /></View>
+              : <LessonTable key={i} head={b.head} rows={b.rows} />;
           case 'term':
             return (
               <View key={i} style={styles.term}>

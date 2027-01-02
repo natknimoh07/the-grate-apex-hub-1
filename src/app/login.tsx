@@ -557,7 +557,7 @@ function LoginScreen() {
                     />
                   </Field>
 
-                  <Field label="Password" icon="key" styles={styles} colors={colors}>
+                  <Field label="Password" icon="lock" styles={styles} colors={colors}>
                     <TextInput
                       style={styles.input}
                       value={password}
@@ -724,7 +724,7 @@ function LoginScreen() {
 
                   <Field
                     label="Password"
-                    icon="key"
+                    icon="lock"
                     styles={styles}
                     colors={colors}
                     action={

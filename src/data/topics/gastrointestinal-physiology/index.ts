@@ -8,6 +8,7 @@ import { buildTopic, type BuiltTopic } from '@/data/topics/build';
 import { lessons } from '@/data/topics/gastrointestinal-physiology/lessons';
 import { lessonQuestions } from '@/data/topics/gastrointestinal-physiology/lesson-questions';
 import { questions } from '@/data/topics/gastrointestinal-physiology/questions';
+import { lazyChunk } from '@/data/lazy-chunk';
 import { spellOutChunk } from '@/data/topics/gastrointestinal-physiology/spell-out';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/gastrointestinal-physiology/sources';
 
@@ -33,6 +34,6 @@ export const gastrointestinalPhysiology: BuiltTopic = {
   ...built,
   topic: {
     ...built.topic,
-    lessons: built.topic.lessons.map((lesson) => ({ ...lesson, chunks: lesson.chunks.map(spellOutChunk) })),
+    lessons: built.topic.lessons.map((lesson) => ({ ...lesson, chunks: lesson.chunks.map((chunk) => lazyChunk(chunk, spellOutChunk)) })),
   },
 };

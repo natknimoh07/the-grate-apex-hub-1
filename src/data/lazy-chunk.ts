@@ -11,6 +11,15 @@ import type { LessonChunk } from '@/data/lesson-types';
 /** The fields a polish or spell-out step can change. Every other field is copied as it is. */
 const TEXT_FIELDS = ['teach', 'paragraphs', 'steps', 'table', 'terms', 'keyPoints', 'notes'] as const;
 
+/** How each lazy section is finished, so the same section can be made again with other text. */
+const makers = new WeakMap<LessonChunk, { from: LessonChunk; transform: (chunk: LessonChunk) => LessonChunk }>();
+
+/** The section with some of its text replaced (data/easy-reading/), polished in the same way. */
+export function rechunk(chunk: LessonChunk, change: Partial<LessonChunk>): LessonChunk {
+  const maker = makers.get(chunk);
+  return maker ? maker.transform({ ...maker.from, ...change }) : { ...chunk, ...change };
+}
+
 export function lazyChunk(chunk: LessonChunk, transform: (chunk: LessonChunk) => LessonChunk): LessonChunk {
   let done: LessonChunk | null = null;
   const finished = () => (done ??= transform(chunk));
@@ -32,5 +41,6 @@ export function lazyChunk(chunk: LessonChunk, transform: (chunk: LessonChunk) =>
       },
     });
   }
+  makers.set(out, { from: chunk, transform });
   return out;
 }

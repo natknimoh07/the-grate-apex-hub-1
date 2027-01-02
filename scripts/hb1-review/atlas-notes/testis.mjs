@@ -1,5 +1,10 @@
 // Atlas notes for "Male Atlas I" (anatomy-09a: testis and spermatogenesis): see atlas-notes/epithelium-simple.mjs for the format.
 export const concepts = {
+  tubulesLeydig: {
+    f: ['Round <b>seminiferous tubules</b> with a thick wall of <b>several layers of germ cells</b>, from spermatogonia at the base to spermatids near the lumen.', 'Dark heads and pale tails of <b>developing sperm</b> point into the lumen.', 'Groups of pink <b>Leydig cells</b> and small vessels fill the spaces between the tubules.'],
+    l: ['The rete testis is different: irregular spaces with one low layer of cells and no germ cells.'],
+    a: ['Sertoli cells support the germ cells inside the tubule; Leydig cells outside it make testosterone.'],
+  },
   maleSystem: {
     f: ['The male system has the <b>testes</b>, a duct system (<b>epididymis, ductus deferens, ejaculatory duct, urethra</b>), accessory glands (<b>seminal vesicles, prostate, bulbourethral glands</b>) and the <b>penis</b>.'],
     l: ['Follow the path of sperm in order: testis, epididymis, ductus deferens, ejaculatory duct, urethra.'],
@@ -181,7 +186,7 @@ export const pages = {
   'x-ma087': 'interstitium',
   'x-ma088': 'epitheliumLabelled',
   'x-ma091': 'leydig',
-  'x-ma092': 'rete',
+  'x-ma092': 'tubulesLeydig',
   'x-ma095': 'rete',
   'x-ma097': 'intratesticularDucts',
   'x-ma099': 'rete',

@@ -85,6 +85,9 @@ export const routes = {
         })}` as Href)
       : fallback('legacyPractice', '/learn'),
 
+  /** Written (short answer) questions from a course's past papers. */
+  written: (courseId: string) => `/learn/written${query({ course: courseId })}` as Href,
+
   course: (courseId: string | null | undefined) =>
     valid(courseId) ? (`/learn/course${query({ course: courseId })}` as Href) : fallback('course', '/learn'),
 

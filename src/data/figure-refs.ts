@@ -11,11 +11,12 @@ export type FigureRef = { phrase: string; number: string; found?: boolean };
 export const figureNumber = (label: string | undefined) => label?.replace(/^Figure /, '') ?? '';
 const fileOf = (src: string) => src.replace(/^.*\//, '').replace(/\.\w+$/, '');
 
-/** The phrases of a section's pictures, in picture order (none for lessons without small numbers). */
-export function figureRefsFor(lessonId: string, pictures: readonly { src: string; label?: string }[]): FigureRef[] {
+/** The phrases of a section's pictures, in picture order (none for lessons without small numbers). `easy`: as Easy reading words them. */
+export function figureRefsFor(lessonId: string, pictures: readonly { src: string; label?: string }[], easy = false): FigureRef[] {
+  const wording = (phrase: string) => phrase.split('|')[easy && phrase.includes('|') ? 1 : 0];
   const lesson = MICRO_FIGURE_REFS[lessonId];
   if (!lesson) return [];
-  return pictures.flatMap((picture) => (picture.label ? (lesson[fileOf(picture.src)] ?? []).map((phrase) => ({ phrase, number: figureNumber(picture.label) })) : []));
+  return pictures.flatMap((picture) => (picture.label ? (lesson[fileOf(picture.src)] ?? []).map(wording).filter(Boolean).map((phrase) => ({ phrase, number: figureNumber(picture.label) })) : []));
 }
 
 const safe = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -42,7 +43,7 @@ export function addFigureRefs(rich: string, refs: readonly FigureRef[]): string 
     if (ref.found) continue;
     const [words, after = ''] = ref.phrase.split('^');
     // (No look-behind: older iPhones cannot read one.)
-    const match = new RegExp(`(?:^|[^\\w-])${safe(words)}(?:e?s)?(?!\\w)${after ? `(?=${safe(after)})` : ''}`, 'i').exec(text);
+    const match = new RegExp(`(?:^|[^\\w-])${safe(words)}(?:e?s)?(?!\\w)${after ? `(?=${after === '$' ? '$' : safe(after)})` : ''}`, 'i').exec(text);
     if (!match) continue;
     ref.found = true;
     let at = ends[match.index + match[0].length - 1];

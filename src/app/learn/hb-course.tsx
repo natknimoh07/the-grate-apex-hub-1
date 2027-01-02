@@ -31,6 +31,7 @@ import { legacyCourse, loadCourseSets, loadLegacyLessons, loadLegacySectionProgr
 import { useProgress } from '@/data/progress';
 import { findLesson } from '@/data/curriculum';
 import { useNow } from '@/data/learning/use-learning';
+import { writtenPapers } from '@/data/written-questions';
 import { legacyQuestionMemory, legacyReviewFor } from '@/data/legacy-review';
 import { useQuestionHistory } from '@/data/question-history';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -102,6 +103,9 @@ function LegacyCourseScreen() {
   const isAnatomy = course.id === 'anatomy' || course.id === 'hb2-anatomy';
   // HB2 Physiology is built from this app's lessons, which have the simulations.
   const isPhysiology = course.subject === 'physiology';
+  // A course with questions but no lessons yet (HB3): practice is open, and is where it starts.
+  const hasPractice = lessons.length > 0 || Boolean(sets?.length);
+  const shownTab = tab === 'lessons' && !lessons.length && sets?.length && !param(params.tab) ? 'practice' : tab;
 
   const cover = courseCover(course.id);
   const done = lessons.filter((lesson) => completed.has(lesson.id)).length;
@@ -141,7 +145,7 @@ function LegacyCourseScreen() {
           <Text style={styles.desc}>{course.desc}</Text>
           <View style={styles.progressRow}>
             <ProgressBar value={lessons.length ? done / lessons.length : 0} height={6} style={styles.flex} label={`${course.name} lessons completed`} />
-            <Text style={styles.meta}>{done}/{lessons.length} lessons{totalQuestions !== null ? ` · ${totalQuestions.toLocaleString()} questions` : ''}</Text>
+            <Text style={styles.meta}>{lessons.length ? `${done}/${lessons.length} lessons` : 'Lessons coming soon'}{totalQuestions !== null ? ` · ${totalQuestions.toLocaleString()} questions` : ''}</Text>
           </View>
           {lessons.length ? <View style={styles.actions}>
             <Button label="Practice the course" size="sm" onPress={() => router.push(routes.legacyPractice({ course: course.id }))} />
@@ -154,22 +158,22 @@ function LegacyCourseScreen() {
           Anatomy also has the 3D atlas and HB2 Physiology the lesson simulations. */}
       <SegmentedControl
         label={`${course.name} sections`}
-        value={tab}
+        value={shownTab}
         onChange={setTab}
         options={[
           { value: 'lessons' as const, label: byTopic ? 'Topics' : 'Lessons' },
-          ...(lessons.length ? [{ value: 'practice' as const, label: 'Practice', count: review?.due.length }] : []),
+          ...(hasPractice ? [{ value: 'practice' as const, label: 'Practice', count: review?.due.length }] : []),
           ...(isAnatomy ? [{ value: 'atlas' as const, label: 'Atlas' }] : []),
           ...(isPhysiology ? [{ value: 'simulations' as const, label: 'Simulations' }] : []),
         ]}
         style={styles.tabs}
       />
 
-      {isAnatomy && tab === 'atlas' ? (
+      {isAnatomy && shownTab === 'atlas' ? (
         <><ComputerTip id="atlas" /><SkeletonAtlas /></>
-      ) : isPhysiology && tab === 'simulations' ? (
+      ) : isPhysiology && shownTab === 'simulations' ? (
         <SimulationLibrary subject="physiology" />
-      ) : tab === 'practice' ? (
+      ) : shownTab === 'practice' ? (
         <>
       {review && review.tracked > 0 ? (
         <Card style={styles.reviewCard}>
@@ -208,10 +212,19 @@ function LegacyCourseScreen() {
         </PressableCard>
       ) : null}
 
+      {writtenPapers(course.id).length ? (
+        <Card style={styles.reviewCard}>
+          <View style={styles.reviewText}>
+            <Text style={styles.reviewTitle}>Written questions</Text>
+            <Text style={styles.desc}>Short answers from past papers, with model answers.</Text>
+          </View>
+          <Button label="Open" size="sm" onPress={() => router.push(routes.written(course.id))} />
+        </Card>
+      ) : null}
       {lessons.length ? <CoursePracticeModes course={course} lessons={lessons} sets={sets ?? []} /> : null}
       {sets?.length ? (
         <>
-          <SectionHeader title="Question sets" subtitle={course.subject ? 'Practise each topic’s questions in mixed types.' : 'The course’s quizzes and past questions, as in the original app.'} style={styles.section} />
+          <SectionHeader title="Question sets" subtitle={course.subject ? 'Practise each topic’s questions in mixed types.' : course.classId === 'HB3' ? 'Past and predicted papers, by topic.' : 'The course’s quizzes and past questions, as in the original app.'} style={styles.section} />
           <Button label={`Open the question sets (${sets.length})`} variant="secondary" onPress={() => setSetsOpen(true)} />
           <QuestionSetsSheet visible={setsOpen} onClose={() => setSetsOpen(false)} courseId={course.id} sets={sets} />
         </>

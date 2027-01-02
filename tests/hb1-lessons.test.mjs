@@ -16,7 +16,7 @@ const bank = (course) => JSON.parse(readFileSync(new URL(`../public/curriculum/$
 
 describe('HB1 lessons written in the app', () => {
   it('belong to HB1 courses and have unique ids', () => {
-    const hb1 = new Set(LEGACY_COURSES.filter((course) => course.classId === 'HB1').map((course) => course.id));
+    const hb1 = new Set(LEGACY_COURSES.filter((course) => course.classId !== 'HB2').map((course) => course.id));
     const ids = new Set();
     for (const lesson of HB1_LOCAL_LESSONS) {
       const meta = hb1LessonMeta(lesson);
@@ -37,7 +37,7 @@ describe('HB1 lessons written in the app', () => {
   it('never practise the same question in two lessons', () => {
     const owner = new Map();
     for (const lesson of HB1_LOCAL_LESSONS) {
-      const course = lesson.id.split('-')[0];
+      const course = (lesson.course ?? lesson.id.split('-')[0]);
       for (const id of HB1_PRACTICE_IDS[lesson.id] ?? []) {
         const key = `${course}:${id}`;
         assert.ok(!owner.has(key), `${id} is practised by both ${owner.get(key)} and ${lesson.id} — run scripts/hb1-review/lesson-sets.mjs`);
@@ -56,7 +56,7 @@ describe('HB1 lessons written in the app', () => {
 
   it('have their quiz in the course bank, as written', () => {
     for (const lesson of HB1_LOCAL_LESSONS) {
-      const course = lesson.id.split('-')[0];
+      const course = (lesson.course ?? lesson.id.split('-')[0]);
       const set = bank(course).sets.find((item) => item.id === `ls-${lesson.quizId}`);
       assert.ok(set, `${lesson.id}: run scripts/hb1-review/lesson-sets.mjs`);
       const expected = hb1QuizQuestions(lesson);
@@ -79,7 +79,7 @@ describe('HB1 lessons written in the app', () => {
   it('practise past-question topics that exist, and their text parses', () => {
     const texts = (blocks) => blocks.flatMap((block) => [block.x, block.title, block.name, block.def, ...(block.items ?? []).map((item) => (typeof item === 'string' ? item : item.title)), ...(block.head ?? []), ...(block.rows ?? []).flatMap((row) => row.c), ...texts(block.blocks ?? []), ...(block.items ?? []).flatMap((item) => (typeof item === 'string' ? [] : texts(item.blocks ?? [])))]).filter(Boolean);
     for (const lesson of HB1_LOCAL_LESSONS) {
-      const topics = new Set(bank(lesson.id.split('-')[0]).sets.flatMap((set) => set.questions.map((question) => question.tp)).filter(Boolean));
+      const topics = new Set(bank((lesson.course ?? lesson.id.split('-')[0])).sets.flatMap((set) => set.questions.map((question) => question.tp)).filter(Boolean));
       for (const topic of lesson.pastTopics ?? []) assert.ok(topics.has(topic), `${lesson.id}: no past questions with tp "${topic}"`);
       for (const section of lesson.sections) {
         for (const text of texts(section.blocks)) {

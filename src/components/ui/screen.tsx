@@ -11,7 +11,7 @@ import {
 import { Text } from '@/components/ui/text';
 
 import { FloatingBack, FloatingBackProvider, useFloatingBack } from '@/components/floating-back';
-import { useLayoutWidth } from '@/components/side-panel-store';
+import { useLayoutWidth, useRailRoom } from '@/components/side-panel-store';
 import { useTabBarScroll } from '@/components/tab-bar-visibility';
 import {
   CONTENT_MAX_WIDTH,
@@ -44,14 +44,18 @@ export const Screen = forwardRef<
     width?: keyof typeof WIDTHS;
     contentStyle?: StyleProp<ViewStyle>;
     background?: string;
+    /** The page starts at the window's left edge, behind the slim side menu, so a picture at its top has no edge there. */
+    underMenu?: boolean;
     /** How far down the page is, and how tall it is, while it scrolls. */
     onScrolled?: (y: number, contentHeight: number) => void;
     onContentHeight?: (contentHeight: number) => void;
   }
->(function Screen({ children, width = 'content', contentStyle, background, onScrolled, onContentHeight }, ref) {
+>(function Screen({ children, width = 'content', contentStyle, background, underMenu, onScrolled, onContentHeight }, ref) {
   const styles = useThemedStyles(createStyles);
   // The room the page really has (less the Ask AI panel while it is docked open).
   const windowWidth = useLayoutWidth();
+  const railRoom = useRailRoom();
+  const behind = underMenu ? railRoom : 0;
   const tabBarScroll = useTabBarScroll();
   // The page's Back button (and a lesson's timer), back in the corners when the learner scrolls up
   // (components/floating-back.tsx).
@@ -61,6 +65,18 @@ export const Screen = forwardRef<
     back.onScroll(event);
     onScrolled?.(event.nativeEvent.contentOffset.y, event.nativeEvent.contentSize.height);
   };
+  const container = [
+    styles.container,
+    pageContainer(windowWidth, WIDTHS[width]),
+    isDesktopWidth(windowWidth) && styles.containerDesktop,
+    contentStyle,
+  ];
+  const body = (
+    <>
+      {children}
+      <View style={styles.bottomSpace} />
+    </>
+  );
   return (
     <FloatingBackProvider value={back.register}>
     <ScrollView
@@ -71,19 +87,14 @@ export const Screen = forwardRef<
         onContentHeight?.(contentHeight);
       }}
       ref={ref}
-      style={[styles.scroll, background ? { backgroundColor: background } : null]}
-      contentContainerStyle={[
-        styles.container,
-        pageContainer(windowWidth, WIDTHS[width]),
-        isDesktopWidth(windowWidth) && styles.containerDesktop,
-        contentStyle,
-      ]}
+      style={[styles.scroll, background ? { backgroundColor: background } : null, behind ? { marginLeft: -behind } : null]}
+      // Behind the menu the words stay where they were: the same room is given back inside.
+      contentContainerStyle={underMenu ? { paddingLeft: behind } : container}
       // A (thin) scrollbar on wide windows, so a laptop has something to grab (lib/web-scrolling.ts).
       showsVerticalScrollIndicator={isDesktopWidth(windowWidth)}
       keyboardShouldPersistTaps="handled"
     >
-      {children}
-      <View style={styles.bottomSpace} />
+      {underMenu ? <View style={container}>{body}</View> : body}
     </ScrollView>
     <FloatingBack target={back.target} corner={back.corner} visible={back.visible} />
     </FloatingBackProvider>

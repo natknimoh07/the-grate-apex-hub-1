@@ -30,6 +30,7 @@ describe('lesson marks', () => {
     assert.equal(marksToTags('**SA node** is *the* ==pacemaker=='), '<b>SA node</b> is <i>the</i> <mark>pacemaker</mark>');
     assert.equal(marksToTags('==the **SA node** fires=='), '<mark>the <b>SA node</b> fires</mark>');
     assert.equal(marksToTags('**<term d="a*b">stroke volume</term>**'), '<b><term d="a*b">stroke volume</term></b>');
+    assert.equal(marksToTags('***E. coli*** and ***Vibrio***'), '<b><i>E. coli</i></b> and <b><i>Vibrio</i></b>');
     const runs = parseRich(marksToTags('a ==b **c**== d'));
     assert.deepEqual(runs.map((run) => [run.t, !!run.hl, !!run.b]), [['a ', false, false], ['b ', true, false], ['c', true, true], [' d', false, false]]);
   });

@@ -243,6 +243,5 @@ export const pages = {
   'x-p2-301b': 'tubeFolds',
   'x-p3-5': 'tubeFoldsDraw',
   'x-p3-40': 'columnarFoldsCheck',
-  'x-p2-302': 'uterusWall',
   'x-p2-303': 'uterusWall',
 };

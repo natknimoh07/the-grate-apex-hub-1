@@ -65,6 +65,7 @@ import {
   plainText,
   saveLegacySectionProgress,
 } from '@/data/legacy-study';
+import { useEasyReading } from '@/data/settings';
 import { markQuest } from '@/data/daily-quest';
 import { completeLesson, getProgressSnapshot, useProgress } from '@/data/progress';
 import { finishLesson } from '@/data/learning/actions';
@@ -160,6 +161,18 @@ function LegacyLessonScreen() {
     // The section param only picks the starting section.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lessonId]);
+
+  // Easy reading turned on or off while the lesson is open: the same section, in the other text.
+  const easyReading = useEasyReading();
+  const [drawnEasy, setDrawnEasy] = useState(easyReading);
+  useEffect(() => {
+    if (!lessonId || drawnEasy === easyReading) return;
+    let live = true;
+    loadLegacyLessonBody(lessonId)
+      .then((fresh) => { if (live) { setBody(fresh); setDrawnEasy(easyReading); } })
+      .catch(() => undefined);
+    return () => { live = false; };
+  }, [lessonId, easyReading, drawnEasy]);
 
   useEffect(() => {
     if (!meta) return;
@@ -350,8 +363,8 @@ function LegacyLessonScreen() {
   ];
   const page =
     tab === 'practice' ? practicePanel
-    : tab === 'learn' && !meta.subject ? <Hb1Learn meta={meta} body={body} aiLesson={aiLesson} completed={done} completing={completing} onComplete={() => void completeFromLearn()} onRead={() => openTab('read')} onLamla={() => openTab('lamla')} onOpenSection={openSection} />
-    : tab === 'lamla' && !meta.subject ? <Hb1Lamla meta={meta} body={body} onOpenSection={openSection} />
+    : tab === 'learn' && !meta.subject ? <Hb1Learn meta={meta} body={body.usual ?? body} aiLesson={aiLesson} completed={done} completing={completing} onComplete={() => void completeFromLearn()} onRead={() => openTab('read')} onLamla={() => openTab('lamla')} onOpenSection={openSection} />
+    : tab === 'lamla' && !meta.subject ? <Hb1Lamla meta={meta} body={body.usual ?? body} onOpenSection={openSection} />
     : tab === 'identify' && hasArthropods(meta.id) ? <ArthropodPractice lessonId={meta.id} />
     : tab === 'kinetics' && KINETICS_LESSONS.includes(meta.id) ? <EnzymeKinetics />
     : tab === 'pathway' && pathways.length ? <PathwayPractice pathways={pathways} />

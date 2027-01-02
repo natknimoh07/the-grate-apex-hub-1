@@ -10,6 +10,19 @@ export const MIN_COLUMN = 110;
 /** Before the page width is known (first frame), each column gets this, as before. */
 export const DEFAULT_COLUMN = 160;
 
+/** The width a column needs so that its longest word is not cut in two (13.5 px bold letters and the cell's padding). */
+export function wordWidth(cells: readonly string[]): number {
+  const longest = Math.max(0, ...cells.flatMap((cell) => cell.split(/[\s\-–/]+/)).map((word) => word.length));
+  return Math.min(200, Math.ceil(longest * 8.1) + 21);
+}
+
+/** Whether a table of three columns or more is small enough to sit beside a picture: no word cut, and few words in all. */
+export function fitsBeside(columns: readonly (readonly string[])[], room = 360): boolean {
+  if (columns.length < 3) return true;
+  const needed = columns.reduce((sum, cells) => sum + Math.max(MIN_COLUMN, wordWidth(cells)), 0);
+  return needed <= room && columns.flat().join(' ').length <= 260;
+}
+
 /**
  * `columns`: the plain text of each column's cells (heading first). `available`: the width
  * the table may take. Returns one width per column (whole pixels).
@@ -27,14 +40,17 @@ export function tableColumnWidths(columns: readonly (readonly string[])[], avail
     return Math.min(80, Math.max(6, (longest + 2 * average) / 3));
   });
   const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
-  const shares = weights.map((weight) => Math.max(min, (available * weight) / totalWeight));
+  const least = columns.map((cells) => Math.max(min, wordWidth(cells)));
+  const shares = weights.map((weight, i) => Math.max(least[i], (available * weight) / totalWeight));
   const sum = shares.reduce((total, width) => total + width, 0);
-  const floor = min * columns.length;
+  const floor = least.reduce((total, width) => total + width, 0);
+  // No room even for the longest words: every column as narrow as it can be, and the table scrolls sideways.
+  if (sum > available && floor > available) return least;
   // The minimum pushed the table over the width: take the excess back from the wider columns.
   if (sum > available && floor <= available) {
     const room = available - floor;
     const above = sum - floor;
-    return shares.map((width) => Math.floor(min + ((width - min) * room) / above));
+    return shares.map((width, i) => Math.floor(least[i] + ((width - least[i]) * room) / above));
   }
   return shares.map((width) => Math.floor(width));
 }

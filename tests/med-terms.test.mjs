@@ -7,7 +7,7 @@ import { makeRng } from '../src/data/worked-problems/types.ts';
 
 const corpus = [];
 const walk = (dir) => { for (const name of readdirSync(dir)) { const path = `${dir}/${name}`; if (statSync(path).isDirectory()) walk(path); else if (path.endsWith('.ts')) corpus.push(readFileSync(path, 'utf8')); } };
-for (const dir of ['src/data/topics', 'src/data/teaching', 'src/data/hb1-lessons', 'src/data/past-facts', 'src/data/key-words']) walk(dir);
+for (const dir of ['src/data/topics', 'src/data/teaching', 'src/data/easy-reading', 'src/data/hb1-lessons', 'src/data/past-facts', 'src/data/key-words']) walk(dir);
 const words = new Set(corpus.join(' ').toLowerCase().match(/[a-z]+/g));
 
 test('every term is a word the lessons use, once, with a meaning and a clue that do not give it away', () => {

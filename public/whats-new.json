@@ -11,6 +11,97 @@
       ]
     },
     {
+      "id": "2027-01-02-hb3-outlines",
+      "date": "2027-01-02",
+      "title": "HB3 courses now follow your class outline",
+      "points": [
+        "Microbiology and Pharmacology I are grouped in the order you are taught. Long lessons are now shorter parts.",
+        "Gut, heart, kidney and clotting drugs have moved to Pharmacology I.",
+        "Finished lessons stay ticked. Mycology and Tuberculosis have new parts to do."
+      ]
+    },
+    {
+      "id": "2027-01-02-clean-names",
+      "date": "2027-01-02",
+      "title": "Cleaner names for lessons and topics",
+      "points": [
+        "Some lesson names, topics and picture notes showed stray symbols like <i>. They are gone."
+      ]
+    },
+    {
+      "id": "2027-01-02-switch-account",
+      "date": "2027-01-02",
+      "title": "Switch account",
+      "points": ["Settings → Account now lets you move to another Google account without signing out first."]
+    },
+    {
+      "id": "2027-01-02-pathology-order",
+      "date": "2027-01-02",
+      "title": "HB3 Pathology I lessons in a new order",
+      "points": [
+        "Histopathology, cell signalling and chemical mediators now come before acute and chronic inflammation.",
+        "Your finished lessons are still ticked."
+      ]
+    },
+    {
+      "id": "2027-01-02-easy-reading-on",
+      "date": "2027-01-02",
+      "title": "Easy reading is now on, for every class",
+      "points": [
+        "HB1, HB2 and HB3 lessons now open in short lines, tables and flow charts, in simpler words. Nothing is left out.",
+        "Prefer the usual notes? Open Settings, then Easy reading, and turn it off."
+      ]
+    },
+    {
+      "id": "2027-01-02-introduction-look",
+      "date": "2027-01-02",
+      "title": "A calmer introduction",
+      "points": ["The introduction now follows your phone’s light or dark setting."]
+    },
+    {
+      "id": "2027-01-02-semester-button",
+      "date": "2027-01-02",
+      "title": "A tidier Apex High Yield",
+      "points": ["The row of semester tabs is now one small button beside “Pick a course”."]
+    },
+    {
+      "id": "2027-01-02-feed-and-menu",
+      "date": "2027-01-02",
+      "title": "Feed and side menu fixes",
+      "points": [
+        "Your posts and reshares now show in the Feed straight away.",
+        "Reshared pictures keep their shape, and all of a post’s photos show.",
+        "On computers, the logo keeps the side menu open, and the slim menu has no edge on the Feed."
+      ]
+    },
+    {
+      "id": "2027-01-02-easy-reading",
+      "date": "2027-01-02",
+      "title": "New: Easy reading for your lesson notes",
+      "points": [
+        "HB2 notes in simpler words, with headings, tables, flow charts and highlights. Every fact and picture is kept.",
+        "Turn it off any time in Settings, then Easy reading, to get the usual notes back."
+      ]
+    },
+    {
+      "id": "2027-01-02-micrograph-names",
+      "date": "2027-01-02",
+      "title": "Micrograph names corrected",
+      "points": [
+        "14 pictures in the HB1 micrograph lessons had wrong or doubtful names. They are now corrected.",
+        "If you learned any from the adrenal, parotid, follicle or epididymis pages, look at them again."
+      ]
+    },
+    {
+      "id": "2027-01-02-hb3-courses",
+      "date": "2027-01-02",
+      "title": "HB3 is here: lessons and past questions",
+      "points": [
+        "Eleven HB3 courses with lessons built from the lecture slides, with the lecture pictures and a quiz for each lesson.",
+        "KNUST past questions are asked exactly as printed. Community health quizzes are extra practice only."
+      ]
+    },
+    {
       "id": "2027-01-02-answer-reposts",
       "date": "2027-01-02",
       "title": "Answer reshared questions on the spot",
@@ -81,6 +172,15 @@
         "Dark is now black with blue highlights.",
         "Apex Legacy and Apex Redefined are a softer navy, so reading is lighter on the eyes.",
         "Bold words now stand out in colour in dark themes."
+      ]
+    },
+    {
+      "id": "2026-12-31-more-micrographs",
+      "date": "2026-12-31",
+      "title": "More micrographs of the digestive tract",
+      "points": [
+        "18 new pictures in the Micrograph drills: tongue, oesophagus, large intestine, appendix, liver and pancreas.",
+        "See the same organ on different slides, so you learn the tissue and not one picture."
       ]
     },
     {
@@ -163,7 +263,9 @@
       "id": "2026-12-30-congratulated",
       "date": "2026-12-30",
       "title": "Congratulate now shows it was sent",
-      "points": ["After you congratulate a friend, the button changes to Congratulated straight away."]
+      "points": [
+        "After you congratulate a friend, the button changes to Congratulated straight away."
+      ]
     },
     {
       "id": "2026-12-30-app-icon",
@@ -250,7 +352,9 @@
       "id": "2026-12-29-three-more-reel-videos",
       "date": "2026-12-29",
       "title": "Three more short videos",
-      "points": ["New between full-screen questions: micro drills, how the full-screen questions work, and every practice tool."]
+      "points": [
+        "New between full-screen questions: micro drills, how the full-screen questions work, and every practice tool."
+      ]
     },
     {
       "id": "2026-12-29-team-films",
@@ -290,31 +394,40 @@
       ]
     },
     {
-    "id": "2026-12-29-celebration-popups",
-    "date": "2026-12-29",
-    "title": "Congratulations now pop up",
-    "points": [
-      "A friend's congratulations now appears on screen, no need to open the bell.",
-      "Finished topics, every 5th level and lesson milestones pop up too."
-    ]
-  },
-  {
+      "id": "2026-12-29-celebration-popups",
+      "date": "2026-12-29",
+      "title": "Congratulations now pop up",
+      "points": [
+        "A friend's congratulations now appears on screen, no need to open the bell.",
+        "Finished topics, every 5th level and lesson milestones pop up too."
+      ]
+    },
+    {
       "id": "2026-12-29-notification-chime",
       "date": "2026-12-29",
       "title": "A new notification sound",
-      "points": ["Alerts that arrive while the app is open now play GrAte Apex's own chime.", "Turn it off in Settings → Sounds and vibration."]
+      "points": [
+        "Alerts that arrive while the app is open now play GrAte Apex's own chime.",
+        "Turn it off in Settings → Sounds and vibration."
+      ]
     },
     {
       "id": "2026-12-29-friend-activity-week",
       "date": "2026-12-29",
       "title": "Friend activity: the past week",
-      "points": ["Friend activity on Connect now shows the last 7 days."]
+      "points": [
+        "Friend activity on Connect now shows the last 7 days."
+      ]
     },
     {
       "id": "2026-12-29-reel-videos",
       "date": "2026-12-29",
       "title": "Short videos between questions",
-      "points": ["In full-screen questions, a short GrAte Apex video now comes up now and then. Watch it, or swipe up to carry on.", "Double tap to like a video.", "Share it with friends and groups, or outside the app as a link."]
+      "points": [
+        "In full-screen questions, a short GrAte Apex video now comes up now and then. Watch it, or swipe up to carry on.",
+        "Double tap to like a video.",
+        "Share it with friends and groups, or outside the app as a link."
+      ]
     },
     {
       "id": "2026-12-29-real-explanations",
@@ -329,13 +442,17 @@
       "id": "2026-12-28-full-screen-stays",
       "date": "2026-12-28",
       "title": "Full-screen questions open properly",
-      "points": ["Answer full screen now stays on the question you tapped. Before, it could skip to the end."]
+      "points": [
+        "Answer full screen now stays on the question you tapped. Before, it could skip to the end."
+      ]
     },
     {
       "id": "2026-12-28-solid-battle-popup",
       "date": "2026-12-28",
       "title": "Clearer battle challenges",
-      "points": ["The XP battle popup is now a solid card in every theme, so the page behind no longer shows through."]
+      "points": [
+        "The XP battle popup is now a solid card in every theme, so the page behind no longer shows through."
+      ]
     },
     {
       "id": "2026-12-28-full-screen-questions",

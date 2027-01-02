@@ -21,12 +21,15 @@ const gaps = {};
 const COVER = 0.55; // share of the question's rare words found in the best lesson
 const MARGIN = 1.1; // and it must beat the next lesson by this factor
 const { HB1_PAST_FACTS, HB1_PAST_SKIPS } = await import('@/data/past-facts/hb1');
+// The lesson each question is in now: kept when the text match below finds no clear owner, so adding, moving or
+// splitting a lesson never takes a question away from another one (2027-01-02).
+const EARLIER = new Map(Object.entries((await import('@/data/hb1-lessons/practice-ids')).HB1_PRACTICE_IDS).flatMap(([lesson, ids]) => ids.map((id) => [id, lesson])));
 
-const { HB1_LOCAL_LESSONS, hb1QuizQuestions } = await import('@/data/hb1-lessons');
+const { HB1_LOCAL_LESSONS, courseOf, hb1QuizQuestions } = await import('@/data/hb1-lessons');
 
 const byCourse = new Map();
 for (const lesson of HB1_LOCAL_LESSONS) {
-  const course = lesson.id.split('-')[0];
+  const course = courseOf(lesson);
   byCourse.set(course, [...(byCourse.get(course) ?? []), lesson]);
 }
 
@@ -104,6 +107,10 @@ function assignPastQuestions(course, lessons, bank) {
     const scored = weight === 0 ? [] : docs.map((doc) => ({ id: doc.id, score: qw.reduce((sum, w) => sum + (doc.words.has(w) ? idf(w) : 0), 0) / weight })).sort((a, b) => b.score - a.score);
     if (scored[0] && scored[0].score >= COVER && (!scored[1] || scored[0].score >= scored[1].score * MARGIN)) {
       practice[scored[0].id].push(id);
+      ids.add(id);
+      assigned++;
+    } else if (byLesson.has(EARLIER.get(id))) {
+      practice[EARLIER.get(id)].push(id);
       ids.add(id);
       assigned++;
     } else if (!HB1_PAST_SKIPS[id] || true) {

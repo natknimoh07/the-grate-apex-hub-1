@@ -50,7 +50,10 @@ import {
   setPrivacyPreference,
   syncSettingsFromAccount,
   type NotificationCategory,
+  setEasyReading,
+  useEasyReading,
 } from '@/data/settings';
+import { keepEasyReading } from '@/data/easy-reading';
 import { SETTINGS_GROUPS, SETTINGS_SECTIONS } from '@/data/settings-sections';
 import { setCardsOff, useCardsOff } from '@/data/feature-cards';
 import { normalise } from '@/data/find-rules';
@@ -75,6 +78,7 @@ import { deleteConfirmationFor, deleteMyAccount, FULL_ACCOUNT_DELETION } from '@
 import { updateCurrentProfile } from '@/lib/profiles';
 import { routes } from '@/lib/routes';
 import { signOut } from 'firebase/auth';
+import { isInstalledPwa, signInWithGoogle } from '@/lib/google-auth';
 import { auth } from '@/lib/firebase';
 import { enableDeviceNotifications } from '@/lib/device-notifications';
 import { registerWebPush, sendTestPush, unregisterWebPush } from '@/lib/web-push';
@@ -150,6 +154,7 @@ export default function SettingsScreen() {
   const streakReminderHour = useStreakReminderHour();
   const reminderLimits = useReminderLimits();
   const answerBounceEnabled = useAnswerBouncePreference();
+  const easyReading = useEasyReading();
   const feedbackPrefs = useFeedbackPrefs();
   const notificationPreferences = useNotificationPreferences();
   const tabBarMode = useTabBarMode();
@@ -174,6 +179,8 @@ export default function SettingsScreen() {
   const [preferenceSyncError, setPreferenceSyncError] = useState(false);
   const [pushNotificationNotice, setPushNotificationNotice] = useState<string | null>(null);
   const [signingOut, setSigningOut] = useState(false);
+  const [switching, setSwitching] = useState(false);
+  const [switchError, setSwitchError] = useState<string | null>(null);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -212,6 +219,25 @@ export default function SettingsScreen() {
   async function saveName() {
     await setDisplayName(nameDraft);
     setNameSaved(true);
+  }
+
+  // Straight to Google's list of accounts: no signing out first (owner, 2027-01-02).
+  async function handleSwitchAccount() {
+    if (switching || signingOut) return;
+    setSwitching(true);
+    setSwitchError(null);
+    try {
+      // The installed app leaves for Google and comes back to the sign-in page, which finishes it.
+      if (isInstalledPwa()) await signOut(auth);
+      const result = await signInWithGoogle();
+      if (result.status === 'error') setSwitchError(result.message);
+      // Start afresh, so nothing of the last account stays on screen or in memory.
+      else if (result.status === 'signed-in') window.location.replace('/');
+    } catch (err) {
+      setSwitchError(friendlyError(err, 'Could not switch accounts. Please try again.'));
+    } finally {
+      setSwitching(false);
+    }
   }
 
   async function handleSignOut() {
@@ -545,6 +571,25 @@ export default function SettingsScreen() {
       </SettingsGroup>
 
       <SettingsGroup title="Studying">
+      <SettingsSection id="easy-reading">
+        <View style={styles.optionRow}>
+          <View style={styles.flex}>
+            <Text style={styles.optionLabel}>Easy reading</Text>
+            <Text style={styles.optionDescription}>Shows lesson notes in simpler words, with headings, tables, flow charts and highlights. It works for HB1, HB2 and HB3 lessons. Turn it off to go back to the usual notes.</Text>
+          </View>
+          <Switch
+            value={easyReading}
+            onValueChange={(on) => {
+              void setEasyReading(on);
+              if (on) void keepEasyReading();
+            }}
+            trackColor={{ false: colors.track, true: colors.primary }}
+            thumbColor={colors.surface}
+            accessibilityLabel="Easy reading"
+          />
+        </View>
+      </SettingsSection>
+
       <SettingsSection id="quiz">
         <View style={styles.optionRow}>
           <View style={styles.flex}>
@@ -774,6 +819,21 @@ export default function SettingsScreen() {
                 <Text style={styles.optionDescription}>{user.email}</Text>
               </View>
             </View>
+            {Platform.OS === 'web' ? (
+              <Interactive
+                onPress={() => void handleSwitchAccount()}
+                disabled={switching || signingOut}
+                accessibilityLabel="Switch account"
+                style={({ hovered }) => [styles.optionRow, styles.rowDivider, hovered && styles.rowHover]}
+              >
+                <Icon name="repost" size={18} color={colors.primaryText} />
+                <View style={styles.flex}>
+                  <Text style={styles.optionLabel}>{switching ? 'Opening Google…' : 'Switch account'}</Text>
+                  <Text style={styles.optionDescription}>Choose another Google account. For an email and password account, sign out first.</Text>
+                  {switchError ? <Text style={styles.signOutText} accessibilityRole="alert">{switchError}</Text> : null}
+                </View>
+              </Interactive>
+            ) : null}
             <Interactive
               onPress={() => void handleSignOut()}
               disabled={signingOut}
@@ -800,7 +860,7 @@ export default function SettingsScreen() {
           </>
         ) : (
           <Interactive onPress={() => router.push('/login')} accessibilityLabel="Sign in" style={({ hovered }) => [styles.optionRow, hovered && styles.rowHover]}>
-            <Icon name="key" size={18} color={colors.primaryText} />
+            <Icon name="profile" size={18} color={colors.primaryText} />
             <View style={styles.flex}>
               <Text style={[styles.optionLabel, styles.signInText]}>Sign in</Text>
               <Text style={styles.optionDescription}>Sign in to sync your profile across devices.</Text>

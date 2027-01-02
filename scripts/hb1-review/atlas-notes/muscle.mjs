@@ -1,5 +1,10 @@
 // Atlas notes for "Muscle Atlas" (anatomy-06a): see atlas-notes/epithelium-simple.mjs for the format.
 export const concepts = {
+  lipDraw: {
+    f: ['A central core of <b>skeletal muscle</b> (orbicularis oris).', '<b>Skin</b> on one side (right), with hair follicles and glands.', '<b>Oral mucosa</b> on the other side (left): thicker stratified squamous epithelium without hairs, with labial glands beneath it.'],
+    l: ['Hair follicles on one side only: the tongue has none, so they rule it out.', 'Its muscle is one compact core; tongue muscle runs in bundles in three directions.'],
+    a: ['The orbicularis oris closes the lips and is supplied by the facial nerve.', 'The red margin of the lip lies where the skin meets the oral mucosa.'],
+  },
   muscleTypes: {
     f: ['<b>Skeletal:</b> long, cylindrical, unbranched fibres with cross-striations and many peripheral nuclei.', '<b>Cardiac:</b> branched, striated cells with one or two central nuclei and intercalated discs.', '<b>Smooth:</b> spindle cells with one central cigar-shaped nucleus and no striations.'],
     l: ['The position of the nucleus is the quickest clue: edge (skeletal), centre (cardiac and smooth).', 'Striations: yes in skeletal and cardiac, no in smooth muscle.'],
@@ -141,12 +146,11 @@ export const pages = {
   'x-p4-702': 'cardiacDraw',
   'x-p4-706': 'cardiacDraw',
   'x-p4-701': 'cardiac',
-  'x-p4-88': 'cardiacLowCheck',
   'x-p4-86': 'skeletalCross',
-  'x-p4-704': 'tongueDraw',
+  'x-p4-704': 'lipDraw',
   'x-p4-705': 'threePlanes',
   'x-p4-707': 'smoothDraw',
-  'x-p4-M67A': 'smoothDraw',
+  'x-p4-M67A': ['smoothDraw', 'The left half is smooth muscle. The right half is probably cardiac muscle: look for branching fibres and faint cross-stripes before you decide.'],
   'x-p4-M67B': 'smoothDraw',
   'x-p4-M68': 'skeletalVsCardiac',
   'x-p4-8': 'smoothGut',

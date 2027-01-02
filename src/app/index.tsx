@@ -31,7 +31,7 @@ export default function HomeScreen() {
   const lively = useLivelyTheme();
 
   return (
-    <Screen width="wide">
+    <Screen width="wide" underMenu>
       {christmas ? <ChristmasFeedScene /> : null}
       {lively ? <LivelyFeedScene scene={lively} /> : null}
       <View style={styles.feedColumn}>

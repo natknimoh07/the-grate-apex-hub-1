@@ -13,6 +13,8 @@
 //              and a finished lesson is recorded as a completion.
 import { SITE_BASE } from '@/lib/live-site';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { easyLesson, loadEasyParagraphs } from '@/data/easy-reading';
+import { easyReadingOn } from '@/data/settings';
 import { collection, doc, getDoc, getDocs } from 'firebase/firestore';
 
 import type { ClassSelection } from '@/data/class-curriculum';
@@ -33,7 +35,7 @@ const loadHb1Lessons = () => import('@/data/hb1-lessons');
 export { buildPractice, parseRich, plainText, toQuestion, type BankQuestion, type Run } from '@/data/legacy-questions';
 
 /** A course: the original app's (HB1), or an HB2 course built from this app's lessons (`subject` set; data/hb2-study.ts). */
-export type LegacyCourse = { id: string; name: string; icon: string; desc: string; classId: 'HB1' | 'HB2'; semester: 1 | 2; gradient: readonly [string, string]; subject?: SubjectId };
+export type LegacyCourse = { id: string; name: string; icon: string; desc: string; classId: 'HB1' | 'HB2' | 'HB3'; semester: 1 | 2; gradient: readonly [string, string]; subject?: SubjectId };
 
 // From old-reference/src/data/catalog.ts and access.json (and the course colours of the original Study screen).
 export const LEGACY_COURSES: readonly LegacyCourse[] = [
@@ -50,6 +52,18 @@ export const LEGACY_COURSES: readonly LegacyCourse[] = [
   { id: 'anatomy', name: 'Anatomy', icon: '🩻', desc: 'Structures, regions, and how the body is put together.', classId: 'HB1', semester: 2, gradient: ['#3b82f6', '#1d4ed8'] },
   { id: 'behavioural', name: 'Behavioural Science', icon: '🧠', desc: 'Psychology, behaviour, and the mind behind medicine.', classId: 'HB1', semester: 2, gradient: ['#a855f7', '#7c3aed'] },
   { id: 'entomology', name: 'Entomology', icon: '🦟', desc: 'Insects, vectors, and the essentials of medical entomology.', classId: 'HB1', semester: 2, gradient: ['#f59e0b', '#d97706'] },
+  // HB3 (owner, 2026-12-28): past and trial questions first; lessons follow when the lecture slides arrive.
+  { id: 'hb3micro', name: 'Medical Microbiology', icon: '🦠', desc: 'Bacteria that cause disease, and how to identify and treat them.', classId: 'HB3', semester: 1, gradient: ['#0d9488', '#115e59'] },
+  { id: 'hb3path1', name: 'Pathology I', icon: '🔬', desc: 'How disease changes cells and tissues: inflammation, repair, blood flow and shock.', classId: 'HB3', semester: 1, gradient: ['#be123c', '#881337'] },
+  { id: 'hb3comm1', name: 'Community Health I', icon: '🏘️', desc: 'Epidemiology and prevention: causes, measuring disease, study designs, screening and outbreaks.', classId: 'HB3', semester: 1, gradient: ['#4f7cd6', '#1c2f6b'] },
+  { id: 'hb3beh1', name: 'Behavioural Science I', icon: '🧠', desc: 'Intelligence, memory, development and psychopathology.', classId: 'HB3', semester: 1, gradient: ['#a35be8', '#4c1d95'] },
+  { id: 'hb3pharm1', name: 'Pharmacology I', icon: '⚗️', desc: 'General principles, drug action, nerves, gut, heart, kidney and clotting drugs.', classId: 'HB3', semester: 1, gradient: ['#db2777', '#831843'] },
+  { id: 'hb3path2', name: 'Pathology II', icon: '🧬', desc: 'Cell injury, genetics, immune disease, environment, nutrition and infections.', classId: 'HB3', semester: 2, gradient: ['#c026d3', '#701a75'] },
+  { id: 'hb3haem', name: 'Haematology', icon: '🩸', desc: 'Blood cells, anaemias, bleeding, clotting and blood cancers.', classId: 'HB3', semester: 2, gradient: ['#e11d48', '#881337'] },
+  { id: 'hb3comm2', name: 'Community Health II', icon: '🏘️', desc: 'Community entry and diagnosis, surveillance, chronic diseases and health promotion.', classId: 'HB3', semester: 2, gradient: ['#0d9488', '#134e4a'] },
+  { id: 'hb3beh2', name: 'Behavioural Science II', icon: '🎭', desc: 'Personality, its disorders, the whole patient, and medical ethics.', classId: 'HB3', semester: 2, gradient: ['#8b5cf6', '#4c1d95'] },
+  { id: 'hb3paravir', name: 'Parasitology and Virology', icon: '🧫', desc: 'Viruses and parasites: spread, disease, diagnosis and prevention.', classId: 'HB3', semester: 2, gradient: ['#7c3aed', '#5b21b6'] },
+  { id: 'hb3pharm2', name: 'Pharmacology II', icon: '💊', desc: 'Hormones, inflammation, brain drugs and lipid-lowering drugs.', classId: 'HB3', semester: 2, gradient: ['#db2777', '#9d174d'] },
 ];
 
 export const legacyCourse = (id: string | undefined): LegacyCourse | null => LEGACY_COURSES.find((course) => course.id === id) ?? hb2Course(id);
@@ -57,8 +71,8 @@ export const legacyCourse = (id: string | undefined): LegacyCourse | null => LEG
 /** The courses of a class in the original study style: HB1 (the original app's) and HB2 Semester 1 (this app's lessons). */
 export function legacyCoursesForClass(selection: ClassSelection | null | undefined): LegacyCourse[] {
   if (selection?.classId === 'HB2' && selection.semester === 1) return [...HB2_COURSES];
-  if (!selection || selection.classId !== 'HB1') return [];
-  return LEGACY_COURSES.filter((course) => course.semester === selection.semester);
+  if (!selection || (selection.classId !== 'HB1' && selection.classId !== 'HB3')) return [];
+  return LEGACY_COURSES.filter((course) => course.classId === selection.classId && course.semester === selection.semester);
 }
 
 // ── Lessons ─────────────────────────────────────────────────────────
@@ -81,6 +95,12 @@ export type Rich = string;
 export type Block =
   | { k: 'p'; x: Rich; lede?: 1 }
   | { k: 'h'; x: Rich; l: 3 | 4 }
+  // The easy-reading shapes (data/lesson-marks.ts); HB1 lessons write them as blocks.
+  | { k: 'flow'; steps: { label?: Rich; boxes: { title: Rich; detail?: Rich }[] }[] }
+  | { k: 'facts'; cards: { title: Rich; lines: Rich[] }[] }
+  | { k: 'qa'; items: { q: Rich; a: Rich[] }[] }
+  | { k: 'keys'; pairs: { key: Rich; fact: Rich }[] }
+  | { k: 'remember'; x: Rich }
   | { k: 'ul'; items: Rich[]; ol?: 1; /** "Asked in past papers": each gets "Explain it simply". */ asked?: 1 }
   | { k: 'table'; head: Rich[]; rows: { c: Rich[] }[] }
   | { k: 'term'; name: Rich; def: Rich }
@@ -100,7 +120,8 @@ export type Block =
   | { k: 'illus'; src: string; w: number; h: number; cap: string; credit: string; url: string; num?: string; note?: string; lic?: string; real?: boolean; side?: 1 };
 export type LegacySection = { id: string; title: Rich; kicker?: string; blocks: Block[] };
 export type LegacyExtras = { mnemonics?: { h: Rich; lines: Rich[] }[]; facts?: { h: Rich; lines: Rich[] }[]; steps?: { title: string; items: { t: Rich; d: Rich }[] } };
-export type LegacyLessonBody = { sections: LegacySection[]; extras?: LegacyExtras };
+/** `usual`: the usual notes, when `sections` are the Easy reading ones (Learn by answering and LAMLA always use the usual ones). */
+export type LegacyLessonBody = { sections: LegacySection[]; extras?: LegacyExtras; usual?: LegacyLessonBody };
 
 let lessonList: Promise<LegacyLessonMeta[]> | null = null;
 // When the list had to be made without the database (0: it was not).
@@ -216,11 +237,12 @@ export async function loadLegacyLessonMeta(id: string): Promise<LegacyLessonMeta
 
 export async function loadLegacyLessonBody(id: string): Promise<LegacyLessonBody> {
   const local = hb2LessonById(id);
-  if (local) return lessonBody(local.lesson) as LegacyLessonBody;
+  // Settings → Easy reading: the same lesson in the easy-reading text.
+  if (local) return lessonBody((await easyReadingOn()) ? await easyLesson(local.topic.id, local.lesson) : local.lesson) as LegacyLessonBody;
   // HB1 lessons written in the app (data/hb1-lessons/), not in the database.
-  const { hb1LessonBody, hb1LocalLesson } = await loadHb1Lessons();
+  const { hb1EasyBody, hb1LessonBody, hb1LocalLesson } = await loadHb1Lessons();
   const hb1 = hb1LocalLesson(id);
-  if (hb1) return hb1LessonBody(hb1);
+  if (hb1) return (await easyReadingOn()) ? hb1EasyBody(hb1, await loadEasyParagraphs(hb1.id)) : hb1LessonBody(hb1);
   const hit = bodyCache.get(id);
   if (hit) return hit;
   const key = `grateapex_legacy_lesson_${id}`;
@@ -243,7 +265,7 @@ export async function loadLegacyLessonBody(id: string): Promise<LegacyLessonBody
     const fetched = getDoc(doc(db, 'lessonContent', id)).then((snap) => {
       if (!snap.exists()) throw new Error('This lesson has not been published yet.');
       const data = snap.data() as LegacyLessonBody;
-      const fresh = { sections: data.sections ?? [], extras: data.extras };
+      const fresh: LegacyLessonBody = { sections: data.sections ?? [], extras: data.extras };
       bodyCache.set(id, fresh);
       if (offlineSupported()) void writeOffline(`lesson/${id}`, fresh);
       else AsyncStorage.setItem(key, JSON.stringify(fresh)).catch(() => {});
