@@ -18,9 +18,11 @@ type LogoMarkProps = {
   height?: number;
   /** Never wear the seasonal hat (the sign-in page). */
   plain?: boolean;
+  /** The mark sits inside a button: it must not be pressable itself, or it takes the button's tap. */
+  inButton?: boolean;
 };
 
-export function LogoMark({ height = 32, plain = false }: LogoMarkProps) {
+export function LogoMark({ height = 32, plain = false, inButton = false }: LogoMarkProps) {
   const colors = useTheme();
   const [lit, setLit] = useState(false);
   // The Santa hat is only worn from 21 Dec 2026 to 3 Jan 2027 (data/seasonal-logo.ts).
@@ -29,15 +31,7 @@ export function LogoMark({ height = 32, plain = false }: LogoMarkProps) {
   const displayHeight = height * 1.2;
   const size = { width: displayHeight * ASPECT_RATIO, height: displayHeight };
 
-  return (
-    <Pressable
-      onHoverIn={() => setLit(true)}
-      onHoverOut={() => setLit(false)}
-      onPressIn={() => setLit(true)}
-      onPressOut={() => setLit(false)}
-      accessibilityRole="image"
-      accessibilityLabel="GrAte Apex Hub logo"
-    >
+  const art = (
       <View style={[size, styles.scaled, lit && styles.lit]}>
         <Image
           source={require('@/assets/images/grateapex-mark-letters.png')}
@@ -69,6 +63,22 @@ export function LogoMark({ height = 32, plain = false }: LogoMarkProps) {
           </View>
         ) : null}
       </View>
+  );
+
+  if (inButton) {
+    // Still lights up under the pointer, without taking the press.
+    return <View onPointerEnter={() => setLit(true)} onPointerLeave={() => setLit(false)}>{art}</View>;
+  }
+  return (
+    <Pressable
+      onHoverIn={() => setLit(true)}
+      onHoverOut={() => setLit(false)}
+      onPressIn={() => setLit(true)}
+      onPressOut={() => setLit(false)}
+      accessibilityRole="image"
+      accessibilityLabel="GrAte Apex Hub logo"
+    >
+      {art}
     </Pressable>
   );
 }

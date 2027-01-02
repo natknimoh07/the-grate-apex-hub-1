@@ -223,7 +223,7 @@ export function LegacySidebar({ onNavigate }: { onNavigate: (route: string) => v
             accessibilityState={hides ? undefined : { expanded: open }}
             style={[styles.brandLogo, hides ? null : webStyle({ cursor: 'pointer' })]}
           >
-            <LogoMark height={30} />
+            <LogoMark height={30} inButton />
           </Pressable>
           {collapsed ? null : (
             <>
