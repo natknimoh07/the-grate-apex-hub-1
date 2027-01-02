@@ -36,7 +36,7 @@ export function RepostIcon({ state, size, color, doneColor }: { state: RepostSta
   return (
     <View style={{ width: size, height: size }}>
       <Animated.View style={arrows}><Icon name="repost" size={size} color={state === 'done' ? doneColor : color} /></Animated.View>
-      <Animated.View pointerEvents="none" style={[styles.mark, mark]}><Icon name="check" size={Math.round(size * 0.48)} color={doneColor} strokeWidth={4} /></Animated.View>
+      <Animated.View pointerEvents="none" style={[styles.mark, mark]}><Icon name="check" size={size * 0.34} color={doneColor} strokeWidth={5} /></Animated.View>
     </View>
   );
 }
