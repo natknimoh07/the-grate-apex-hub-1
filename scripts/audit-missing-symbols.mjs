@@ -84,7 +84,7 @@ const checks = [
   ['fraction, root or power with its number missing', (q) => q.o.some((x) => /=\s*\/|\/\s*$|(^|[^\w])e\^(?![\w({−-])|\^\s*($|[+\s])|=\s*[-−]?\s*±|[A-Za-z]\s?=\s?(\/|$)/.test(x))],
   ['subscript lost (G1/G2 phase)', (q) => q.o.some((x) => /^(G[,\s]?|)\s?phase$/i.test(x.trim()) && x.trim().toLowerCase() !== 'phase' ? /^G[,\s]?phase$/i.test(x.trim()) : /^phase$/i.test(x.trim()))],
   ['option is a single stray symbol', (q) => q.o.some((x) => /^[\s\p{P}\p{S}]+$/u.test(x))],
-  ['stem has a missing term ("of .")', (q) => /\b(of|by|to|and|with|from)\s+[.?,]/.test(q.q) || /[=<>≤≥]\s*[,.?]/.test(q.q)],
+  ['stem has a missing term ("of .")', (q) => { const stem = String(q.q).replace(/<[^>]+>/g, ''); return /\b(of|by|to|and|with|from)\s+[.?,]/.test(stem) || /[=<>≤≥]\s*[,.?]/.test(stem); }],
 ];
 let total = 0;
 const perCourse = {};

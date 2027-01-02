@@ -45,7 +45,7 @@ const COURSE_GROUPS = courseCatalog
   .map((course) => ({ course, topics: publishedTopics.filter((topic) => topic.subject === course.subject) }))
   .filter((group) => group.topics.length > 0);
 
-type Level = 'HB1' | 'HB2';
+type Level = 'HB1' | 'HB2' | 'HB3';
 
 export default function CustomQuizBuilderScreen() {
   const styles = useThemedStyles(createStyles);
@@ -54,7 +54,7 @@ export default function CustomQuizBuilderScreen() {
   const { user } = useAuth();
   const ownSelection = readClassSelection(user?.user_metadata);
   const ownClass = ownSelection?.classId;
-  const levels: Level[] = ownClass === 'HB1' ? ['HB1'] : ['HB2', 'HB1'];
+  const levels: Level[] = ownClass === 'HB1' ? ['HB1'] : ownClass === 'HB3' ? ['HB3', 'HB2', 'HB1'] : ['HB2', 'HB1'];
   const [chosenLevel, setLevel] = useState<Level | null>(null);
   const level = chosenLevel && levels.includes(chosenLevel) ? chosenLevel : levels[0];
   const pastReady = usePastQuestions(PAST_COURSES);
@@ -141,8 +141,8 @@ export default function CustomQuizBuilderScreen() {
         </View>
       ) : null}
 
-      {level === 'HB1' ? (
-        <Hb1CustomQuiz initialSemester={ownSelection?.classId === 'HB1' ? ownSelection.semester : 1} />
+      {level !== 'HB2' ? (
+        <Hb1CustomQuiz key={level} classId={level} initialSemester={ownSelection?.classId === level ? ownSelection.semester : 1} />
       ) : (
       <>
       <SavedQuizList match={(draft) => draft.key.startsWith('custom:')} />

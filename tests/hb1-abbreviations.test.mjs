@@ -14,14 +14,16 @@ const { plainText } = await import('@/data/legacy-questions');
 
 // Capital letters that are not abbreviations to explain.
 const NOT_ABBREVIATIONS = new Set([
+  // Memory aids spelled in capitals (HB3 Pharmacology: enzyme inducers and inhibitors).
+  'GTG', 'AAG', 'TaqMan', 'SPOT', 'CRAP', 'GPS', 'SICK', 'FACES', 'COM', 'SLUDD', 'SLUDGE',
   // Years, places, people, organisations named as such, product and course codes
-  'BC', 'AD', 'BCE', 'UK', 'US', 'USA', 'KwaZulu', 'MacLeod', 'McCarty', 'McCrae', 'McBroom', 'MacNeal', 'UNITAID', 'KBR', 'SMS', 'CSM', 'STAT', 'RTS', 'RU', 'KNUST', 'NewMedia', 'BMDP', 'STATA', 'SAS',
+  'BC', 'AD', 'BCE', 'UK', 'US', 'USA', 'KwaZulu', 'MacLeod', 'McCarty', 'McCrae', 'McBroom', 'MacNeal', 'McCoy', 'UNITAID', 'KBR', 'SMS', 'CSM', 'STAT', 'RTS', 'RU', 'KNUST', 'NewMedia', 'BMDP', 'STATA', 'SAS',
   // Mnemonics and word parts the lessons spell out themselves
-  'OIL', 'RIG', 'HILL', 'SOH', 'CAH', 'TOA', 'HEPAT', 'ITIS', 'SUB', 'IC', 'PHY', 'IVPPSS', 'UCC', 'CWA',
+  'PUNCH', 'SAFE', 'ABC', 'OIL', 'RIG', 'HILL', 'SOH', 'CAH', 'TOA', 'HEPAT', 'ITIS', 'SUB', 'IC', 'PHY', 'IVPPSS', 'UCC', 'CWA', 'ACID',
   // Names of genes, proteins, receptors and systems that are not short for anything taught
-  'ABO', 'AB', 'MYC', 'RAS', 'BLM', 'MT', 'RecA', 'FtsH', 'RuBisCO', 'SOS', 'PRM', 'PR', 'PRE', 'GABAA', 'GABAB', 'PDZ', 'CuA', 'CuB', 'APC', 'WHOPES', 'NNN',
+  'ABO', 'AB', 'MYC', 'FOS', 'JUN', 'RB', 'START', 'COVID', 'RAS', 'BLM', 'MT', 'RecA', 'FtsH', 'RuBisCO', 'SOS', 'PRM', 'PR', 'PRE', 'GABAA', 'GABAB', 'PDZ', 'CuA', 'CuB', 'APC', 'WHOPES', 'NNN', 'PrPC', 'PrPSc', 'MDCK', 'MYC', 'ERVEBO', 'QuIC', 'QS', 'RTS', 'NP', 'McCrae', 'HEARTS', 'TAILS', 'CHINA', 'CRAB', 'SLiM', 'IIIa', 'VIIIa', 'HeLa', 'WRN', 'PHEX', 'FAS', 'ATTR', 'AIAPP', 'AANF', 'PrPsc', 'ZMapp',
   // Symbols in formulas, fibre and clotting-factor types, sex chromosomes, DNA sequences
-  'RT', 'PK', 'PNa', 'PCl', 'EX', 'ET', 'EP', 'IIa', 'IIb', 'XIIa', 'XIa', 'IXa', 'VIIa', 'XY', 'XX', 'XXX', 'XXY', 'XYY', 'XXXX', 'TATA', 'TATAAT', 'TTAGGG', 'AATT', 'GT', 'AG', 'CA', 'CoASH', 'SH',
+  'RT', 'PK', 'PNa', 'PCl', 'EX', 'ET', 'EP', 'IIa', 'IIb', 'XIIa', 'XIa', 'IXa', 'VIIa', 'XY', 'XX', 'XXX', 'XXY', 'XYY', 'XXXX', 'XO', 'CAG', 'UAG', 'CTC', 'CAC', 'GAG', 'GUG', 'CGG', 'CTG', 'GAA', 'TATA', 'TATAAT', 'TTAGGG', 'AATT', 'GT', 'AG', 'CA', 'CoASH', 'SH', 'AUG', 'UAA', 'UGA', 'ATGCAT', 'UACGUA',
   // Words written in capitals, menus and file types
   'OR', 'AND', 'NOT', 'IT', 'TV', 'CDs', 'OK', 'TRUE', 'FALSE', 'NULL', 'NEW', 'LIST', 'EASY', 'AS', 'XLS', 'XLSX', 'XLC', 'XLM', 'TXT', 'WK', 'DB', 'PC', 'GH', 'AM', 'PM', 'MATH', 'PARK', 'NOTATION', 'RELATION', 'ID', 'MP', 'PTA',
 ]);

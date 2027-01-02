@@ -14,6 +14,7 @@
 // one (or is listed there as not being an abbreviation, e.g. an Excel function name). Meanings are
 // per course where the same letters mean different things (GC: guanine–cytosine in genetics, gas
 // chromatography in Biological Chemistry), and per lesson where needed (SV in Concord and in The Sentence).
+import { HB3_ABBREVIATIONS } from '@/data/hb3-lessons/abbreviations';
 import type { Block, LegacySection } from '@/data/legacy-study';
 
 type Meanings = Record<string, string | null>;
@@ -136,6 +137,8 @@ export const SHARED_ABBREVIATIONS: Meanings = {
 
 /** Meanings by course (the part of the lesson id before the first "-"). */
 export const COURSE_ABBREVIATIONS: Record<string, Meanings> = {
+  hb3pharm2: { CABG: 'coronary artery bypass graft', KATP: 'ATP-sensitive potassium channel', QRS: 'the ECG wave of ventricular depolarisation', ST: 'the ECG segment after the QRS wave', NCC: 'Na+-Cl− cotransporter', SGLT2: 'sodium-glucose cotransporter 2', ENaC: 'epithelial sodium channel', NDI: 'nephrogenic diabetes insipidus', DCT: 'distal convoluted tubule', NHE3: 'Na+/H+ exchanger 3', CAIs: 'carbonic anhydrase inhibitors', CA: 'carbonic anhydrase', TAL: 'thick ascending limb', AIPs: 'aldosterone-induced proteins', SIADH: 'syndrome of inappropriate ADH secretion', ADH: 'antidiuretic hormone', GFR: 'glomerular filtration rate', KCl: 'potassium chloride', NSAIDs: 'non-steroidal anti-inflammatory drugs', PTH: 'parathyroid hormone', CSF: 'cerebrospinal fluid', MOA: 'mechanism of action', HCTZ: 'hydrochlorothiazide', NHE: 'Na+/H+ exchanger', QT: 'QT interval of the ECG', LDL: 'low-density lipoprotein', HDL: 'high-density lipoprotein', VLDL: 'very-low-density lipoprotein', NPC1L1: 'Niemann-Pick C1-like 1 transporter', ABCA1: 'ATP-binding cassette transporter A1', PCSK9: 'proprotein convertase subtilisin/kexin 9', PPAR: 'peroxisome proliferator-activated receptor', HMG: '3-hydroxy-3-methylglutaryl', CoA: 'coenzyme A', HM74A: 'niacin receptor (GPR109A)', GPR109A: 'G-protein-coupled receptor 109A', PGD: 'prostaglandin D', PGE: 'prostaglandin E', RAAS: 'renin-angiotensin-aldosterone system', ACE: 'angiotensin-converting enzyme', ACE2: 'angiotensin-converting enzyme 2', ARBs: 'angiotensin receptor blockers', ARB: 'angiotensin receptor blocker', ACTH: 'adrenocorticotropic hormone', SARS: 'severe acute respiratory syndrome', CoV: 'coronavirus', COVID: 'coronavirus disease', TGF: 'transforming growth factor', CCB: 'calcium-channel blocker', CCBs: 'calcium-channel blockers', HIF: 'hypoxia-inducible factor', ER: 'extended release', SA: 'sinoatrial', AT1: 'angiotensin II type 1', AT2: 'angiotensin II type 2', EXP3174: 'losartan carboxylic acid', EXP3179: 'losartan carboxaldehyde', COX: 'cyclo-oxygenase', NO: 'nitric oxide', ANP: 'atrial natriuretic peptide', MAP: 'mean arterial pressure', TPR: 'total peripheral resistance', CO: 'cardiac output', ANG: 'angiotensin', AV: 'atrioventricular', GP: 'glycoprotein', PAR: 'protease-activated receptor', vWF: 'von Willebrand factor', TxA2: 'thromboxane A2', PGI2: 'prostacyclin', APTT: 'activated partial thromboplastin time', PT: 'prothrombin time', PDGF: 'platelet-derived growth factor', VEGF: 'vascular endothelial growth factor', tPA: 'tissue plasminogen activator', uPA: 'urokinase plasminogen activator', PAI: 'plasminogen activator inhibitor', FFP: 'fresh frozen plasma', DVT: 'deep vein thrombosis', INR: 'international normalised ratio', HIT: 'heparin-induced thrombocytopenia', LMWH: 'low molecular weight heparin', LMWHs: 'low molecular weight heparins', PDE: 'phosphodiesterase', CPD: 'citrate-phosphate-dextrose', ACD: 'acid-citrate-dextrose', TF: 'tissue factor', AP: 'antiplasmin', MI: 'myocardial infarction', PTA: 'plasma thromboplastin antecedent', TxA: 'thromboxane A', PGI: 'prostaglandin I', IIa: 'thrombin', PA: 'plasminogen activator', GORD: 'gastro-oesophageal reflux disease', PPIs: 'proton pump inhibitors', PPI: 'proton pump inhibitor', LOS: 'lower oesophageal sphincter', CTZ: 'chemoreceptor trigger zone', ORT: 'oral rehydration therapy', NSAID: 'non-steroidal anti-inflammatory drug', IM: 'intramuscular', IV: 'intravenous' },
+  hb3pharm1: { GPCR: 'G-protein-coupled receptor', GPCRs: 'G-protein-coupled receptors', HT: 'hydroxytryptamine (serotonin)', PKA: 'protein kinase A', PKG: 'protein kinase G', PKC: 'protein kinase C', NMDA: 'N-methyl-D-aspartate', TI: 'therapeutic index', AR: 'agonist-receptor complex', FDA: 'US Food and Drug Administration', USAN: 'United States Adopted Names', HA: 'the un-ionised weak acid', MW: 'molecular weight', NAPQI: 'N-acetyl-p-benzoquinone imine', PAPS: '3\'-phosphoadenosine 5\'-phosphosulfate', UGT: 'UDP-glucuronosyltransferase', NM: 'muscle-type nicotinic', NN: 'neuronal (ganglionic) nicotinic', VIP: 'vasoactive intestinal peptide', SNAP: 'synaptosome-associated protein', SNAREs: 'SNAP receptor proteins', VAMP: 'vesicle-associated membrane protein', LA: 'local anaesthetic', LAs: 'local anaesthetics', PABA: 'para-aminobenzoic acid', EMLA: 'eutectic mixture of local anaesthetics', TTX: 'tetrodotoxin', STX: 'saxitoxin', AV: 'atrioventricular', HPAA: 'p-hydroxyphenylacetic acid', SNRIs: 'serotonin-noradrenaline reuptake inhibitors', VMAT: 'vesicular monoamine transporter', COMT: 'catechol-O-methyltransferase', DOPA: 'dihydroxyphenylalanine', MAO: 'monoamine oxidase', NET: 'noradrenaline transporter', EMT: 'extraneuronal monoamine transporter', PNMT: 'phenylethanolamine N-methyltransferase', DBH: 'dopamine β-hydroxylase', VMA: 'vanillylmandelic acid', TAAR1: 'trace amine-associated receptor 1', ISA: 'intrinsic sympathomimetic activity', BPH: 'benign prostatic hyperplasia' },
   physiology: {
     SA: 'sinoatrial',
     Pi: 'inorganic phosphate',
@@ -507,6 +510,25 @@ export const LESSON_ABBREVIATIONS: Record<string, Meanings> = {
     VS: 'verb before subject', SS: 'two subjects',
   },
   // Gene regulation and its statistics: geometric mean, standard error.
+  'hb3path1-haemodynamics': { PA: 'plasminogen activator' },
+  'hb3comm1-causation': { SM: 'smoking (a letter of the mnemonic)' },
+  'hb3path2-ebola': { CDC: 'Centers for Disease Control and Prevention' },
+  'hb3haem-haemopoiesis': { EPO: 'erythropoietin', TPO: 'thrombopoietin' },
+  'hb3haem-megaloblastic': { THF: 'tetrahydrofolate' },
+  'hb3haem-leukaemia': { APML: 'acute promyelocytic leukaemia', ABL: 'Abelson tyrosine kinase gene' },
+  'hb3paravir-filopox': { HCID: 'high consequence infectious disease', CDC: 'Centers for Disease Control and Prevention' },
+  'hb3paravir-filaria': { ICT: 'immunochromatographic test' },
+  'hb3micro-types': { NAM: 'N-acetylmuramic acid', NAG: 'N-acetylglucosamine' },
+  'hb3micro-antibiotics': { PABA: 'para-aminobenzoic acid' },
+  'hb3micro-staph': { SEM: 'scanning electron microscope' },
+  'hb3micro-neisseria': { CTA: 'cystine trypticase agar' },
+  'hb3micro-tetanus': { SNARE: 'SNAP receptor (the fusion proteins)' },
+  'hb3micro-enterobact': { KIA: 'Kligler iron agar' },
+  'hb3micro-tb': { ZN: 'Ziehl–Neelsen stain', MDR: 'multidrug-resistant', XDR: 'extensively drug-resistant', PZA: 'pyrazinamide' },
+  'hb3haem-sickle': { AS: 'sickle cell trait', SS: 'sickle cell disease', AC: 'haemoglobin C trait', SC: 'haemoglobin SC disease', CC: 'haemoglobin C disease', AA: 'normal haemoglobin' },
+  'hb3haem-thalassaemia': { AS: 'sickle cell trait', SS: 'sickle cell disease' },
+  'hb3path2-mendelian': { AA: 'two normal genes', AS: 'sickle cell trait', SS: 'sickle cell disease' },
+  'hb3path2-neoplasia': { VIN: 'vulval intraepithelial neoplasia', VaIN: 'vaginal intraepithelial neoplasia', TNM: 'tumour, node, metastasis', ARF: 'alternative reading frame', CDK: 'cyclin-dependent kinase', CEA: 'carcinoembryonic antigen' },
   'medgen-08': { GM: 'geometric mean', SEM: 'standard error of the mean' },
   'medgen-06': { AUG: 'the start codon (methionine)', CAU: 'a base triplet read 5′ to 3′', UAC: 'a base triplet read 5′ to 3′', AGT: 'a DNA base triplet', AGU: 'an mRNA codon', UAA: 'a stop codon', UAG: 'a stop codon', UGA: 'a stop codon' },
   // Sandflies: how the drugs are given.
@@ -520,7 +542,7 @@ export const LESSON_ABBREVIATIONS: Record<string, Meanings> = {
 
 export function abbreviationsFor(lessonId: string): Record<string, string> {
   const course = lessonId.split('-')[0];
-  const merged: Meanings = { ...SHARED_ABBREVIATIONS, ...(COURSE_ABBREVIATIONS[course] ?? {}), ...(LESSON_ABBREVIATIONS[lessonId] ?? {}) };
+  const merged: Meanings = { ...SHARED_ABBREVIATIONS, ...(course.startsWith('hb3') ? HB3_ABBREVIATIONS : {}), ...(COURSE_ABBREVIATIONS[course] ?? {}), ...(LESSON_ABBREVIATIONS[lessonId] ?? {}) };
   return Object.fromEntries(Object.entries(merged).filter((entry): entry is [string, string] => entry[1] !== null));
 }
 

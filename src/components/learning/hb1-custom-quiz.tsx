@@ -52,7 +52,8 @@ async function loadCourseTopics(course: LegacyCourse): Promise<CourseTopics> {
   return { lessons, past: pastTopics, ids: { lesson, past } };
 }
 
-export function Hb1CustomQuiz({ initialSemester = 1 }: { initialSemester?: 1 | 2 }) {
+// Also used for HB3, which works the same way: courses with their own question banks.
+export function Hb1CustomQuiz({ initialSemester = 1, classId = 'HB1' }: { initialSemester?: 1 | 2; classId?: 'HB1' | 'HB3' }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   // One semester on screen at a time; buttons switch (owner, 2026-11-04: less scrolling).
@@ -142,7 +143,7 @@ export function Hb1CustomQuiz({ initialSemester = 1 }: { initialSemester?: 1 | 2
         />
       </View>
       <View style={styles.semester}>
-        {LEGACY_COURSES.filter((course) => course.semester === semester).map((course) => {
+        {LEGACY_COURSES.filter((course) => course.classId === classId && course.semester === semester).map((course) => {
           const isOpen = course.id === openId;
           return (
             <Card key={course.id} style={styles.courseCard}>

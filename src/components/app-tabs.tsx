@@ -120,6 +120,7 @@ export default function AppTabs() {
         <Tabs.Screen name="learn/tutor" options={{ href: null }} />
         <Tabs.Screen name="learn/chat" options={{ href: null }} />
         <Tabs.Screen name="learn/notes" options={{ href: null }} />
+        <Tabs.Screen name="learn/written" options={{ href: null }} />
       </Tabs>
     </View>
   );

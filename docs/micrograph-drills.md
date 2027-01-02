@@ -50,7 +50,7 @@ These atlas pictures were left out of the drills and the Spotter because their n
 
 Checked on 2026-12-31 against the lecture slides and di Fiore's Atlas of Histology with Functional Correlations, 8th ed.
 (Eroschenko, 1996; "dF", printed page numbers). **The owner approved the names, and the lessons, their quizzes, the old Spotter
-rows and the HB2 pictures were corrected on 2027-01-02.** p2_308 and p4_M67A carry a "Check this" box. The pictures are still not in the drills.
+rows and the HB2 pictures were corrected on 2027-01-02.** p2_302 moved to the male ducts lesson and p4_88 to the connective tissue lesson. p2_308 and p4_M67A carry a "Check this" box. The pictures are still not in the drills.
 
 | Picture | Named before | Right name | Evidence |
 | --- | --- | --- | --- |

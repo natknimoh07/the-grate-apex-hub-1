@@ -16,7 +16,7 @@ const bank = (course) => JSON.parse(readFileSync(new URL(`../public/curriculum/$
 
 describe('HB1 lessons written in the app', () => {
   it('belong to HB1 courses and have unique ids', () => {
-    const hb1 = new Set(LEGACY_COURSES.filter((course) => course.classId === 'HB1').map((course) => course.id));
+    const hb1 = new Set(LEGACY_COURSES.filter((course) => course.classId !== 'HB2').map((course) => course.id));
     const ids = new Set();
     for (const lesson of HB1_LOCAL_LESSONS) {
       const meta = hb1LessonMeta(lesson);

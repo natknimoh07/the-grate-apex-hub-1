@@ -14,6 +14,7 @@
 import type { BankQuestion } from '@/data/legacy-questions';
 import type { LegacyExtras, LegacyLessonBody, LegacyLessonMeta, LegacySection } from '@/data/legacy-study';
 
+import { HB3_LESSONS } from '@/data/hb3-lessons';
 import { bmcAlkanes } from '@/data/hb1-lessons/bmc-alkanes';
 import { bmcAldehydes, bmcKetones } from '@/data/hb1-lessons/bmc-aldehydes-ketones';
 import { bmcStereochemistry } from '@/data/hb1-lessons/bmc-stereochemistry';
@@ -207,6 +208,8 @@ export type Hb1Lesson = {
 };
 
 export const HB1_LOCAL_LESSONS: Hb1Lesson[] = [
+  // HB3 lessons (data/hb3-lessons/) use the same shape; they join the list here.
+  ...HB3_LESSONS,
   // Basic Medical Chemistry in teaching order, one functional group per lesson (owner, 2026-11-03);
   // bmc-01 to bmc-05 rewrite the database lessons with the same ids.
   bmcAlkanes, bmcAlkenes, bmcAlkynes, bmcAromatics, bmcAlkylHalides, bmcAlcohols,

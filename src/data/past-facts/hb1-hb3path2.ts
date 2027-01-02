@@ -1,0 +1,81 @@
+import { fact, type PastFactsByLesson } from '@/data/past-facts/types';
+
+export const HB1_HB3PATH2_FACTS: PastFactsByLesson = {
+  'hb3path2-apoptosis': [
+    fact('a6d0b1e6', 'The intrinsic pathway of apoptosis starts at the mitochondria: their outer membrane becomes leaky and releases cytochrome c, which forms the apoptosome with APAF-1 and activates caspase-9.'),
+    fact('5e64c846', 'Catalase in the peroxisomes is the final step that breaks hydrogen peroxide down into water and oxygen; superoxide dismutase makes hydrogen peroxide from superoxide, and glutathione peroxidase turns it into water only.'),
+    fact('d7bd7de7', 'FLIP looks like caspase-8 but cannot cut, so it blocks the Fas death-receptor pathway; some viruses and tumours make FLIP to escape being killed by apoptosis.'),
+  ],
+  'hb3path2-accumulation': [
+    fact('4d2102f1', 'Vitiligo causes patches of lost pigment (hypopigmentation) because the melanocytes are destroyed, usually by autoimmunity; café au lait spots, acanthosis nigricans and Albright syndrome cause increased pigment instead.'),
+  ],
+  'hb3path2-type1': [
+    fact('4d457977', 'Urticaria, angioedema, hay fever and asthma are type I hypersensitivity reactions. A transfusion reaction is a type II reaction, caused by antibodies against antigens on the red cells.'),
+    fact('493d1548', 'Innate immunity is the first line of defence and includes physical and chemical barriers such as epithelium, cilia and secretions like sweat, together with phagocytes, NK cells, complement and inflammation; acquired immunity is more specific and far more diverse.'),
+    fact('a1ff2a9c', 'The constant region of the heavy chain decides the class and subclass of an immunoglobulin (mu for IgM, gamma for IgG, alpha for IgA, delta for IgD, epsilon for IgE); light chains are only kappa or lambda.'),
+    fact('0de38c9f', 'IgG is the only immunoglobulin that crosses the placenta, carried by the neonatal Fc receptor; it protects the baby but can also cause haemolytic disease of the newborn.'),
+    fact('f179ad47', 'Chemokines draw T lymphocytes to the paracortex of lymph nodes and the periarteriolar lymphoid sheath of the spleen, while follicles and germinal centres attract B lymphocytes.'),
+    fact('e997caf2', 'Langerhans cells are the dendritic cells of the epidermis: they capture antigens in the skin and carry them to the lymph nodes, where they become interdigitating dendritic cells presenting antigen to T cells.'),
+    fact('b3b14d20', 'The chemokine receptor CCR7 brings lymphocytes home to lymph nodes.'),
+    fact('04077d7a', 'Follicular helper T cells (TFH) are the helper cells of the germinal centre, where they help B cells.'),
+    fact('4c451b9e', 'HIV has a tropism for blood-forming and brain tissue. HIV-1 is found worldwide and HIV-2 mainly in West Africa; it is a slow virus (lentivirus) with a long incubation period.'),
+    fact('896248f6', 'CD4 is carried not only by helper T lymphocytes but also by monocytes, macrophages and dendritic cells, so HIV can infect these cells too.'),
+    fact('13ab2013', 'Somatic rearrangement of the immunoglobulin genes happens only in B cells. T cells rearrange their T cell receptor genes instead.'),
+    fact('27cb8155', 'B lymphocytes rearrange their immunoglobulin genes in the bone marrow, where they develop; T lymphocytes rearrange their receptor genes in the thymus.'),
+    fact('82dadb57', 'TCR2 is the alpha and beta receptor carried by most T cells, and those two chains bind the antigen shown on MHC.'),
+    fact('941b81ac', 'TCR1 is the gamma and delta receptor. Its antigen-binding site is made by the gamma and delta chains.'),
+    fact('e26c1fff', 'Gamma-delta T cells can recognise lipids, peptides and small molecules directly, without MHC molecules presenting them.'),
+    fact('154afedd', 'Each antigen-combining site of an immunoglobulin is made by the variable regions of one heavy chain and one light chain.'),
+    fact('3780fcae', 'IgA is a single unit in serum and a pair (dimer) in saliva, breast milk and other secretions.'),
+    fact('a03506ce', 'IgM is secreted as a pentamer, five units joined by a J chain.'),
+    fact('e5973cdb d923cacc', 'CD21, also called complement receptor 2, is found on B lymphocytes and is the receptor that Epstein-Barr virus uses to get into them.'),
+  ],
+  'hb3path2-autoimmunity': [
+    fact('80261283', 'The CD3 complex of the T-cell receptor is made of gamma, delta and epsilon chains together with zeta chains. It carries the signal inside, while the alpha and beta chains of the receptor bind the antigen.'),
+    fact('f0513652', 'In the B-cell receptor the antigen is bound by surface IgM or IgD, while the signal is carried inside by the Ig alpha and Ig beta chains.'),
+    fact('ce6b3502', 'Wiskott-Aldrich syndrome is X-linked and gives a low platelet count, low IgM, high IgE and IgA, eczema and recurrent infections.'),
+    fact('04c7e2e4', 'The MHC (HLA) genes lie on the short arm of chromosome 6.'),
+    fact('f4156fd9', 'In agammaglobulinaemia the B lymphocytes are absent or cannot finish turning into plasma cells, so very little antibody is made and pyogenic infections keep returning.'),
+    fact('ca328d5c', 'Reticular dysgenesis is a failure of the stem cells that leaves no white blood cells, and it usually causes death in the first week of life.'),
+    fact('f917db52', 'Ataxia telangiectasia joins an immune deficiency to degeneration of the cerebellum and spinocerebellar tracts, with extrapyramidal signs and dilated small vessels.'),
+    fact('7f27c58a', 'Wiskott-Aldrich syndrome is an X-linked immune deficiency with a low platelet count and recurrent infections, and it carries a raised risk of cancers of the lymphoreticular system.'),
+    fact('6fc1f41f', 'DiGeorge syndrome comes from faulty development of the third and fourth pharyngeal pouches, so the thymus and parathyroid glands are small or missing and T lymphocytes are deficient.'),
+    fact('b71f25d7', 'Leucocyte adhesion deficiency type 1 is a defect in making the beta 2 chain shared by the LFA-1 and Mac-1 integrins, so white cells cannot stick firmly to the vessel wall.'),
+    fact('fca38a61', 'Chediak-Higashi syndrome has giant abnormal granules in white cells, which affect both chemotaxis and degranulation.'),
+    fact('035dfb1f', 'In glucose 6 phosphate dehydrogenase deficiency the white cell cannot make enough NADPH, so hydrogen peroxide production is impaired and bacteria are not killed well.'),
+    fact('5f7a7f5f', 'In an MHC class II molecule the groove that holds the antigen lies between the alpha 1 and beta 1 domains. In MHC class I it lies between alpha 1 and alpha 2.'),
+    fact('6a2e889f', 'Toll-like receptors are sensors on host cells that recognise pathogen associated molecular patterns. The patterns belong to microbes, and the receptors belong to the host.'),
+    fact('53f5bbeb', 'The human MHC (HLA) genes, which decide how well a graft is matched, lie on the short arm of chromosome 6.'),
+    fact('ba71dc9d', 'Premunition is the partial immunity of people in malaria-endemic areas: a persistent low-density parasitaemia keeps the immune system primed against severe disease, but the response is defective in quality, so it does not clear the parasite and fades if the person leaves the area.'),
+    fact('61dd9fbd', 'In class II MHC molecules the peptide binding groove is formed by the alpha 1 and beta 1 domains, one from each chain.'),
+    fact('6e9710f1 7dc8dc77', 'HLA alleles shape the course of HIV infection: HLA-B27 and HLA-B57 go with slow progression, while homozygosity at a class I locus goes with poor control and rapid progression.'),
+  ],
+  'hb3path2-mendelian': [
+    fact('aad819c3', 'Glucose-6-phosphate dehydrogenase (G6PD) deficiency is one of the inherited factors that give some resistance to malaria; what protects is the shortage of the enzyme, not the enzyme itself.'),
+    fact('30a67979', 'Huntington disease is autosomal dominant, whereas Tay-Sachs disease is autosomal recessive, Duchenne muscular dystrophy is X-linked recessive and subacute combined degeneration is caused by vitamin B12 deficiency.'),
+  ],
+  'hb3path2-numerical': [
+    fact('b5fab7f0', 'Extra copies of chromosome 21 genes such as DYRK1A and RCAN1 are thought to cause features of Down syndrome; a deletion of 15q11 to q13 instead causes Prader-Willi or Angelman syndrome.'),
+  ],
+  'hb3path2-nutrition': [
+    fact('df0b68ed', 'Chylomicrons carry dietary fat and are cleared within about 12 hours of a meal, so finding them in fasting plasma is abnormal (familial lipoprotein lipase deficiency, types I and V).'),
+    fact('7e55502b', 'Pickwickian syndrome is obesity hypoventilation syndrome: the heavy chest wall causes chronic under-breathing with daytime sleepiness and, in the end, right-sided heart failure.'),
+    fact('33e71b20', 'Secondary protein-energy malnutrition (cachexia) in cancer, AIDS and chronic illness is driven by cytokines, especially TNF, once called cachectin, which break down muscle and fat and reduce appetite.'),
+  ],
+  'hb3path2-types234': [
+    fact('de9ea54f', 'In HIV infection the follicular dendritic cells of lymph nodes trap large amounts of virus and act as a reservoir, and the virus also destroys the thymic precursors of CD4 T cells; uninfected T cells are lost as well, and B cells are activated polyclonally, so globulin rises rather than falls.'),
+  ],
+  'hb3path2-neoplasia': [
+    fact('d5efee57', 'Retinoblastoma is the inherited neoplasm caused by loss of the RB gene at 13q14, on the long arm of chromosome 13; neuroblastoma, Wilms tumour and angiosarcoma are not caused by this deletion.'),
+    fact('c3372579', 'Some immunodeficiencies raise the risk of lymphoid cancers: ataxia telangiectasia and Wiskott-Aldrich syndrome are the two to remember.'),
+    fact('2fc1ca4a', 'The genes of several complement regulators, including decay accelerating factor and complement receptors 1 and 2, sit together on chromosome 1q32.'),
+    fact('1ee404bd a5128adc', 'Host genes change the risk of HIV infection. Two copies of the 32 base pair deletion in CCR5 give strong resistance to infection, and variation in the CCR5 promoter and coding region alters how easily HIV is acquired.'),
+  ],
+  'hb3path2-ebola': [
+    fact('8e6c167c', 'The Ebola proteins VP35 and VP24 interfere with interferon: VP35 stops interferon alpha and beta from being made and VP24 stops cells responding to it, so the virus spreads unchecked.'),
+  ],
+  'hb3path2-filariasis': [
+    fact('88b15035', 'Eosinophilia is typical of helminths that invade tissue, such as filarial worms, Strongyloides, Toxocara and schistosomes; malaria, a protozoan infection, is the least likely cause.'),
+    fact('2656d094', 'Plasmodium falciparum has no dormant liver stage (hypnozoites), so it does not relapse after treatment; hypnozoites belong to P. vivax and P. ovale. Falciparum causes the most severe disease, high parasitaemia, cerebral malaria and thrombocytopenia, and unlike helminths such as filariae it does not cause eosinophilia.'),
+  ],
+};

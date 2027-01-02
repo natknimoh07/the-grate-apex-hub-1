@@ -25,7 +25,7 @@ export const EXTRA_TYPED_ANSWERS: Record<string, string[]> = {
   'legacy:bmc:alk25': ['CH3Cl', 'CH3Cl + HCl', 'CH3Cl and hydrogen chloride', 'chloromethane and HCl', 'chloromethane and hydrogen chloride', 'methyl chloride and HCl', 'methyl chloride and hydrogen chloride', 'chloromethane', 'methyl chloride'],
 };
 
-export type BankQuestion = { id: string; q: string; o: string[]; a: number; e: string; t: string; p?: string[]; kind?: 'input'; ans?: string; img?: string; tp?: string; /** "Select all that apply": every right option (`a` is the first, for older copies of the app). */ as?: number[] };
+export type BankQuestion = { id: string; q: string; o: string[]; a: number; e: string; t: string; p?: string[]; kind?: 'input'; ans?: string; img?: string; tp?: string; /** "Select all that apply": every right option (`a` is the first, for older copies of the app). */ as?: number[]; /** A practice paper written to revise from, not a real exam: no "Past exam question" tag. */ trial?: true };
 
 // ── Rich text (the original mini-markup: <b> <i> <sub> <sup> <term d="…">) ──
 // Plus fractions, drawn as a numerator over a bar over a denominator (owner, 2026-11-07: "use math
@@ -115,7 +115,7 @@ type Base = { course: string; lessonId?: string; concept: string };
 
 /** The original question, unchanged in meaning: multiple choice, or type-the-answer. */
 export function toQuestion(q: BankQuestion, base: Base): Question {
-  const common = { id: `legacy:${base.course}:${q.id}`, prompt: plainText(q.q), concept: base.concept || q.t || 'General', explanation: q.e ? plainText(q.e) : undefined, topicId: base.course, lessonId: base.lessonId, usage: 'quiz' as const, reviewEligible: false, image: q.img, past: q.tp !== undefined ? true : undefined };
+  const common = { id: `legacy:${base.course}:${q.id}`, prompt: plainText(q.q), concept: base.concept || q.t || 'General', explanation: q.e ? plainText(q.e) : undefined, topicId: base.course, lessonId: base.lessonId, usage: 'quiz' as const, reviewEligible: false, image: q.img, past: q.tp !== undefined && !q.trial ? true : undefined };
   if (q.kind === 'input' || !q.o?.length || q.a < 0) return { ...common, type: 'type', accept: [String(q.ans ?? '')] };
   const options = q.o.map(plainText);
   if (q.as?.length) return { ...common, type: 'multi', options, answers: q.as };
@@ -123,8 +123,15 @@ export function toQuestion(q: BankQuestion, base: Base): Question {
   // Letters naming the parts of a diagram (A, B, C…) stay in order.
   const letters = options.every((option) => /^[A-E]$/.test(option));
   const printedLabels = options.every((option) => /^[A-E][.)]\s*/.test(option));
-  return { ...common, type: 'choice', options, answer: q.a, fixedOrder: trueFalse || letters || printedLabels || options.some((option) => ORDER_WORDS.test(option)) };
+  return { ...common, type: 'choice', options, answer: q.a, fixedOrder: asPrinted(base.course, q) || trueFalse || letters || printedLabels || options.some((option) => ORDER_WORDS.test(option)) };
 }
+
+// HB3 past and trial papers are asked exactly as they were printed: same options, same order,
+// never turned into true/false, typing or matching (owner, 2026-12-30).
+const asPrinted = (course: string, q: BankQuestion) => course.startsWith('hb3') && (q.tp !== undefined || isPracticeOnly(q.id));
+
+/** The CDC epidemiology quizzes: extra practice, never in exam-style modes or battles (owner, 2027-01-01). */
+export const isPracticeOnly = (questionId: string) => questionId.startsWith('cdc');
 
 // "Variability, cost and time" and "Variability, cost, and time" are one answer (report 2026-11-20: a correct match was marked wrong).
 const sameAnswer = (a: string, b: string) => {
@@ -150,7 +157,7 @@ export function buildPractice(source: readonly (BankQuestion & { setName?: strin
     const original = toQuestion(q, { ...base, concept });
     const roll = random();
     // A question about a picture is asked as written (a matching round or typed answer would drop the picture).
-    if (original.type === 'choice' && !q.img && q.o.length >= 3 &&!/\bexcept\b|\bnot\b/i.test(q.q)) {
+    if (original.type === 'choice' && !q.img && !asPrinted(base.course, q) && q.o.length >= 3 &&!/\bexcept\b|\bnot\b/i.test(q.q)) {
       const answer = plainText(q.o[q.a]);
       if (roll < 0.15 && short(answer) && !/which of the following/i.test(q.q) && !OPEN_WHICH.test(q.q) && !NOT_TYPED_STEM.test(q.q)) {
         out.push({ ...original, id: `${original.id}:type`, type: 'type', accept: [...typedAcceptVariants(answer), ...(EXTRA_TYPED_ANSWERS[original.id] ?? [])], label: 'Type the answer' } as Question);

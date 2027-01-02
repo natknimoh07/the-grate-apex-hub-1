@@ -2,6 +2,33 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2027-01-02-micrograph-names",
+      "date": "2027-01-02",
+      "title": "Micrograph names corrected",
+      "points": [
+        "14 pictures in the HB1 micrograph lessons had wrong or doubtful names. They are now corrected.",
+        "If you learned any from the adrenal, parotid, follicle or epididymis pages, look at them again."
+      ]
+    },
+    {
+      "id": "2027-01-02-hb3-courses",
+      "date": "2027-01-02",
+      "title": "HB3 is here: lessons and past questions",
+      "points": [
+        "Eleven HB3 courses with lessons built from the lecture slides, with the lecture pictures and a quiz for each lesson.",
+        "KNUST past questions are asked exactly as printed. Community health quizzes are extra practice only."
+      ]
+    },
+    {
+      "id": "2026-12-31-more-micrographs",
+      "date": "2026-12-31",
+      "title": "More micrographs of the digestive tract",
+      "points": [
+        "18 new pictures in the Micrograph drills: tongue, oesophagus, large intestine, appendix, liver and pancreas.",
+        "See the same organ on different slides, so you learn the tissue and not one picture."
+      ]
+    },
+    {
       "id": "2026-12-30-chats-saved",
       "date": "2026-12-30",
       "title": "Chats that open even on busy days",

@@ -25,7 +25,8 @@ import { findPractice, resumeHref, resumeLabel, useQuizDrafts } from '@/hooks/us
 
 type Paper = { id: string; name: string; count: number; kind: 'past' | 'predicted' };
 type CoursePapers = { course: LegacyCourse | LocalCourse; papers: Paper[] };
-type Tab = 'hb1s1' | 'hb1s2' | 'hb2s1';
+type Tab = 'hb1s1' | 'hb1s2' | 'hb2s1' | 'hb3s1' | 'hb3s2';
+const TABS: Tab[] = ['hb1s1', 'hb1s2', 'hb2s1', 'hb3s1', 'hb3s2'];
 type View_ = 'paper' | 'topic';
 type Course = LegacyCourse | LocalCourse;
 type CourseTopics = { course: Course; topics: { id: string; title: string; count: number }[] };
@@ -37,8 +38,9 @@ function tabCourses(tab: Tab): Course[] {
   if (tab === 'hb2s1') return [...HB2_COURSES];
   // HB1 tabs show only HB1 courses. (HB2 courses used to be added here for HB2
   // learners, which made the HB2 past papers appear under both HB1 semesters.)
-  const semester = tab === 'hb1s2' ? 2 : 1;
-  return LEGACY_COURSES.filter((course) => course.classId === 'HB1' && course.semester === semester);
+  const classId = tab.startsWith('hb3') ? 'HB3' : 'HB1';
+  const semester = tab.endsWith('s2') ? 2 : 1;
+  return LEGACY_COURSES.filter((course) => course.classId === classId && course.semester === semester);
 }
 
 /** A course's past questions counted by topic (each question once), in course order. */
@@ -85,7 +87,7 @@ async function orderPapers(course: Course, papers: Paper[]): Promise<Paper[]> {
 // answers at the end. Your own class comes first; other semesters are a tap away.
 /** The tab a course is on (the subject page's "Past questions" opens the page for its own course). */
 function tabOfCourse(courseId: string): Tab | null {
-  for (const tab of ['hb1s1', 'hb1s2', 'hb2s1'] as Tab[]) if (tabCourses(tab).some((course) => course.id === courseId)) return tab;
+  for (const tab of TABS) if (tabCourses(tab).some((course) => course.id === courseId)) return tab;
   return null;
 }
 
@@ -113,7 +115,7 @@ export default function PastQuestionsScreen() {
 
   // The learner's own class and semester until they pick a tab. Worked out on
   // every draw: after a refresh the class is only known a moment later.
-  const defaultTab: Tab = startTab ?? (own?.classId === 'HB2' ? 'hb2s1' : own?.classId === 'HB1' && own.semester === 2 ? 'hb1s2' : 'hb1s1');
+  const defaultTab: Tab = startTab ?? (own?.classId === 'HB2' ? 'hb2s1' : own?.classId === 'HB3' ? (own.semester === 2 ? 'hb3s2' : 'hb3s1') : own?.classId === 'HB1' && own.semester === 2 ? 'hb1s2' : 'hb1s1');
   const [picked, setTab] = useState<Tab | null>(null);
   const tab = picked ?? defaultTab;
   const [list, setList] = useState<CoursePapers[] | null>(null);
@@ -163,6 +165,8 @@ export default function PastQuestionsScreen() {
     { value: 'hb1s1', label: 'HB1 · Semester 1' },
     { value: 'hb1s2', label: 'HB1 · Semester 2' },
     { value: 'hb2s1', label: 'HB2 · Semester 1' },
+    // HB3 papers are offered to HB3 learners (and to anyone who opened one of its courses).
+    ...(own?.classId === 'HB3' || tab.startsWith('hb3') ? [{ value: 'hb3s1' as const, label: 'HB3 · Semester 1' }, { value: 'hb3s2' as const, label: 'HB3 · Semester 2' }] : []),
   ];
 
   return (
