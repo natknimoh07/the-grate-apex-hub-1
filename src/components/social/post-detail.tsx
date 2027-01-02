@@ -218,7 +218,7 @@ export function PostDetail({
       <View style={styles.actions}>
         <ActionIcon icon="heart" label={`${post.my_reaction ? 'Unlike' : 'Like'} post, ${post.reactions} likes`} onPress={onLike} active={Boolean(post.my_reaction)} />
         <ActionIcon icon="comment" label={`Comment, ${post.comments} comments`} onPress={focusInput} />
-        <Interactive onPress={onReshare} accessibilityRole="button" accessibilityLabel={repostState === 'done' ? 'Reposted' : 'Repost'} style={styles.action}>
+        <Interactive onPress={onReshare} accessibilityRole="button" accessibilityLabel={repostState === 'done' ? 'Reposted. Tap to remove your reshare' : 'Repost'} style={styles.action}>
           <RepostIcon state={repostState} size={25} color={colors.text} doneColor={colors.successText} />
         </Interactive>
         <ActionIcon icon="share" label="Share post" onPress={onShare} />
@@ -284,7 +284,7 @@ export function PostDetail({
         <View style={[styles.reelRail, !desktop && styles.reelRailPhone]}>
           <RailButton icon="heart" label={`${post.my_reaction ? 'Unlike' : 'Like'} post`} count={post.reactions} active={Boolean(post.my_reaction)} onPress={onLike} />
           <RailButton icon="comment" label="Comments" count={post.comments} onPress={() => setShowComments(true)} />
-          <Interactive onPress={onReshare} accessibilityRole="button" accessibilityLabel={repostState === 'done' ? 'Reposted' : 'Repost'} style={styles.railButton}>
+          <Interactive onPress={onReshare} accessibilityRole="button" accessibilityLabel={repostState === 'done' ? 'Reposted. Tap to remove your reshare' : 'Repost'} style={styles.railButton}>
             <RepostIcon state={repostState} size={28} color={REEL_INK} doneColor={REEL_DONE} />
           </Interactive>
           <RailButton icon="share" label="Share post" onPress={onShare} />

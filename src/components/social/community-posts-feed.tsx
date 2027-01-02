@@ -30,7 +30,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Sheet } from '@/components/ui/sheet';
 import { addPostComment, deletePostComment, createCommunityPost, createPollPost, createVoicePost, deleteCommunityPost, displayBody, type FeedCursor, feedPage, listPostsBy, listPostComments, postExists, postLiked, recordPostView, setPostLike, type CommunityMedia, type CommunityPost } from '@/data/community';
 import { loadMyReposts, type MyReposts, saveMyReposts } from '@/data/my-reposts';
-import { changed, myRepostOf, originalId } from '@/data/repost-rules';
+import { changed, myRepostsOf, originalId } from '@/data/repost-rules';
 import { personName, type SocialPerson, useSocial } from '@/data/social';
 import { useDisplayName } from '@/data/user';
 import { useAuth } from '@/hooks/use-auth';
@@ -52,6 +52,7 @@ const HIDDEN_KEY = 'grateapex_hidden_posts';
 
 /** How long the tick is seen before the feed loads the new repost at its top. */
 const REPOST_SEEN_MS = 1500;
+const UNDO_REPOST = 'Remove your reshare? The original post stays.';
 
 /** Everyone's posts (Feed), or one learner's posts (their profile, with authorId). */
 export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId?: string; showComposer?: boolean } = {}) {
@@ -248,18 +249,16 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
     void loadMyReposts(ownId).then((saved) => { if (live) setReposts((here) => ({ ...saved, ...here })); });
     return () => { live = false; };
   }, [ownId]);
-  const repostState = (post: CommunityPost): RepostState => (reposting === originalId(post) ? 'sending' : myRepostOf(originalId(post), posts, ownId, reposts) ? 'done' : 'idle');
+  const repostState = (post: CommunityPost): RepostState => (reposting === originalId(post) ? 'sending' : myRepostsOf(originalId(post), posts, ownId, reposts).length ? 'done' : 'idle');
 
-  // Repost: shares the original post (a repost of a repost shares its original), once.
+  // Repost: shares the original post (a repost of a repost shares its original), once. Tapped again, it offers to take it down.
   async function repost(post: CommunityPost) {
     if (reposting || !ownId) return;
     const id = originalId(post);
-    const earlier = myRepostOf(id, posts, ownId, reposts);
+    if (myRepostsOf(id, posts, ownId, reposts).length) { confirmUndoRepost(id); return; }
     setReposting(id);
     setError(null);
     try {
-      // Already reshared, unless that repost was deleted on another device.
-      if (earlier && await postExists(earlier)) { setNotice('You have already reshared this.'); return; }
       const made = await createCommunityPost('', undefined, id);
       setReposts((all) => {
         const next = { ...all, [id]: made.id };
@@ -270,6 +269,42 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
       refreshTimer.current = setTimeout(() => { void refresh(); }, REPOST_SEEN_MS);
     } catch (caught) { setError(getErrorMessage(caught, 'Could not repost this post.')); }
     finally { setReposting(null); }
+  }
+
+  /** Takes my reshares off the feed here; the original can then be reshared again. */
+  function forgetReposts(ids: readonly string[]) {
+    setPosts((all) => all.filter((item) => !ids.includes(item.id)));
+    setSelectedPost((current) => (current && ids.includes(current.id) ? null : current));
+    if (!ownId) return;
+    const next = Object.fromEntries(Object.entries(reposts).filter(([, mine]) => !ids.includes(mine)));
+    setReposts(next);
+    saveMyReposts(ownId, next);
+  }
+
+  /** Takes down my reshares of a post (the tick), or `only` one of them (Delete on it). */
+  async function undoRepost(original: string, only?: string) {
+    if (reposting) return;
+    const ids = only ? [only] : myRepostsOf(original, posts, ownId, reposts);
+    if (refreshTimer.current) clearTimeout(refreshTimer.current);
+    setReposting(original);
+    setError(null);
+    try {
+      // One deleted on another device is already gone.
+      for (const id of ids) if (await postExists(id)) await deleteCommunityPost(id);
+      forgetReposts(ids);
+    } catch (caught) { setError(getErrorMessage(caught, 'Could not remove your reshare.')); }
+    finally { setReposting(null); }
+  }
+
+  function confirmUndoRepost(original: string, only?: string) {
+    if (Platform.OS === 'web') {
+      if (globalThis.confirm(UNDO_REPOST)) void undoRepost(original, only);
+      return;
+    }
+    Alert.alert('Remove your reshare?', 'The original post stays.', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Remove', style: 'destructive', onPress: () => { void undoRepost(original, only); } },
+    ]);
   }
 
   // The heart answers the tap at once and is saved behind it (owner, 2026-12-24); it goes back if the save fails.
@@ -418,12 +453,6 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
       await deleteCommunityPost(post.id);
       setPosts((all) => all.filter((item) => item.id !== post.id));
       setSelectedPost((current) => current?.id === post.id ? null : current);
-      // Its own repost deleted: the original can be reshared again.
-      if (ownId && post.reshared_post_id) {
-        const next = Object.fromEntries(Object.entries(reposts).filter(([, mine]) => mine !== post.id));
-        setReposts(next);
-        saveMyReposts(ownId, next);
-      }
       setNotice('Post and its attached upload were deleted.');
       setError(null);
     } catch (caught) {
@@ -432,6 +461,7 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
   }
 
   function confirmDeletePost(post: CommunityPost) {
+    if (post.reshared_post_id) { confirmUndoRepost(post.reshared_post_id, post.id); return; }
     if (Platform.OS === 'web') {
       if (globalThis.confirm('Delete this post and its attached photo or video?')) void deletePost(post);
       return;
@@ -672,7 +702,7 @@ function PostCard({ post, socialPeople, ownId, ownName, onOpen, onLike, onCommen
       {!verticalActions ? <View style={styles.postActions}>
         <Interactive onPress={onLike} accessibilityRole="button" accessibilityLabel={post.my_reaction ? 'Unlike post' : 'Like post'} style={styles.action}><Icon name="heart" size={20} color={post.my_reaction ? colors.primaryText : colors.textSecondary} filled={Boolean(post.my_reaction)} /></Interactive>
         <Interactive onPress={onComment} accessibilityRole="button" accessibilityLabel={`Comment on post, ${post.comments} comments`} style={styles.action}><Icon name="comment" size={20} color={colors.textSecondary} /></Interactive>
-        <Interactive onPress={onReshare} accessibilityRole="button" accessibilityLabel={repostState === 'done' ? 'Reposted' : 'Repost'} style={styles.action}><RepostIcon state={repostState} size={22} color={colors.textSecondary} doneColor={colors.successText} /></Interactive>
+        <Interactive onPress={onReshare} accessibilityRole="button" accessibilityLabel={repostState === 'done' ? 'Reposted. Tap to remove your reshare' : 'Repost'} style={styles.action}><RepostIcon state={repostState} size={22} color={colors.textSecondary} doneColor={colors.successText} /></Interactive>
         <Interactive onPress={onShare} accessibilityRole="button" accessibilityLabel="Share post" style={styles.action}><Icon name="share" size={20} color={colors.textSecondary} /></Interactive>
         <Interactive onPress={onReport} accessibilityRole="button" accessibilityLabel="Report post" style={styles.action}><Icon name="warning" size={20} color={colors.textSecondary} /></Interactive>
       </View> : null}
@@ -680,7 +710,7 @@ function PostCard({ post, socialPeople, ownId, ownName, onOpen, onLike, onCommen
       {verticalActions ? <View style={styles.postActionsVertical}>
         <Interactive onPress={onLike} accessibilityRole="button" accessibilityLabel={`${post.my_reaction ? 'Unlike' : 'Like'} post, ${post.reactions} likes`} style={styles.railAction}><Icon name="heart" size={21} color={post.my_reaction ? colors.primaryText : colors.textSecondary} filled={Boolean(post.my_reaction)} /></Interactive>
         <Interactive onPress={onComment} accessibilityRole="button" accessibilityLabel={`Comment, ${post.comments} comments`} style={styles.railAction}><Icon name="comment" size={21} color={colors.textSecondary} /></Interactive>
-        <Interactive onPress={onReshare} accessibilityRole="button" accessibilityLabel={repostState === 'done' ? 'Reposted' : 'Repost'} style={styles.railAction}><RepostIcon state={repostState} size={22} color={colors.textSecondary} doneColor={colors.successText} /></Interactive>
+        <Interactive onPress={onReshare} accessibilityRole="button" accessibilityLabel={repostState === 'done' ? 'Reposted. Tap to remove your reshare' : 'Repost'} style={styles.railAction}><RepostIcon state={repostState} size={22} color={colors.textSecondary} doneColor={colors.successText} /></Interactive>
         <Interactive onPress={onShare} accessibilityRole="button" accessibilityLabel="Share post" style={styles.railAction}><Icon name="share" size={21} color={colors.textSecondary} /></Interactive>
         <Interactive onPress={onReport} accessibilityRole="button" accessibilityLabel="Report post" style={styles.railAction}><Icon name="warning" size={19} color={colors.textSecondary} /></Interactive>
       </View> : null}
