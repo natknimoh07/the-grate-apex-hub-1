@@ -1,6 +1,7 @@
 // Micrograph drills: the pictures. One row per picture: what it is, three clues to look for, a note about
 // this picture, and where things are on it. Identifications, clues and notes come from the micrograph
-// atlas lessons and the lecture slides (Cardiovascular System (Micro), Respiratory System II); pictures
+// atlas lessons and the lecture slides (Cardiovascular System (Micro), Respiratory System II, Microscopic
+// Anatomy GIT: ids gi<slide>, cut from the deck by scripts/micrographs/from-deck.ps1); pictures
 // whose identification is doubtful are left out (listed in docs/micrograph-drills.md).
 //
 // The files are in public/figures/micrographs/<id>.jpg, made by scripts/micrographs/clean.py from the
@@ -96,6 +97,9 @@ export const PARTS: Record<string, { name: string; tell: string }> = {
   lymphoid: { name: 'Lymphoid nodule', tell: 'A lymphoid nodule is a dark crowd of small lymphocytes.' },
   'central-vein': { name: 'Central vein', tell: 'The plates of liver cells spread out from the central vein.' },
   portal: { name: 'Portal area', tell: 'The portal area lies at the corner of the lobule and holds vessels and a bile duct.' },
+  papilla: { name: 'Papilla', tell: 'A papilla is a projection of the surface of the tongue, with a core of connective tissue.' },
+  taenia: { name: 'Taenia coli', tell: 'The taeniae coli are three thick bands of the outer, longitudinal muscle.' },
+  islet: { name: 'Islet of Langerhans', tell: 'An islet is a paler, rounded group of cells among the dark acini.' },
   'respiratory-epithelium': { name: 'Respiratory epithelium', tell: 'The tall, ciliated epithelium lines the lumen.' },
   artery: { name: 'Artery beside it', tell: 'An artery runs next to it: a round vessel with a thicker wall.' },
   'pulmonary-artery': { name: 'Branch of the pulmonary artery', tell: 'A branch of the pulmonary artery runs beside the bronchiole, with red cells in it.' },
@@ -305,6 +309,10 @@ const ROWS: readonly Row[] = [
 
   // ── Digestive tract, liver and pancreas ──
   ['p1_84a', 'oesophagus', 'Thick, folded squamous lining|Glands below it|Muscle bundles', 'The thick lining stands up to swallowed food.', { 'squamous-lining': [band(6, 5, 5, 15, 17, 30, 24, 39, 15, 54, 8, 69, 11, 76, 22, 88, 24, 97, 6)], 'muscle-coat': [band(19, 0, 62, 100, 67)] }],
+  ['gi139', 'oesophagus', 'Deep folds of thick lining|A pale ring of submucosa|Thick muscle outside', 'The empty tube lies in folds, which flatten when food passes.', { 'squamous-lining': [band(3.5, 99, 32, 90, 36, 82, 41, 75, 34, 70, 26, 62, 31, 54, 36, 49, 43, 49, 48, 55, 48, 62, 45, 70, 51, 74, 60, 73, 69, 67, 78, 60, 85, 62, 92, 70, 95, 77, 97, 81, 89, 88, 80, 98, 85)], lumen: [[89, 60, 11, 13], [61, 37, 7, 4], [69, 83, 5, 4]] }],
+  ['gi146', 'oesophagus', 'Many layers, flat cells on top|Nuclei right up to the surface|Mucous glands in the submucosa', 'The surface cells keep their nuclei, so this lining is not keratinized.', { 'squamous-lining': [band(9, 0, 22, 20, 18, 40, 17, 60, 20, 80, 30, 98, 45)], glands: [[58, 78, 15, 14], [85, 83, 8, 12]] }],
+  ['gi148', 'oesophagus', 'A thick, dark lining|Clusters of glands below it|Bundles of muscle on the left', 'The glands lie in the submucosa and send mucus to the surface to ease swallowing.', { 'squamous-lining': [band(3.5, 99, 20, 88, 22, 80, 31, 70, 30, 60, 28, 50, 29, 44, 37, 45, 46, 55, 47, 63, 46, 66, 55, 60, 64, 55, 71, 62, 80, 72, 86, 80, 80, 84, 70, 88, 65, 99, 64)], '~glands': [[60, 16, 7, 5], [73, 11, 4, 4], [41, 70, 4, 8], [92, 94, 5, 5]], lumen: [[85, 47, 14, 11], [58, 38, 9, 2.5], [74, 60, 5, 8], [68, 74, 7, 4]] }],
+  ['gi151', 'oesophagus', 'A star-shaped lumen|A thick, dark pink lining|A very thick muscle wall', 'At low power, look for a folded squamous lining inside a heavy coat of muscle.', { lumen: [band(2, 43, 6, 41, 20, 40, 34), band(3, 47, 6, 56, 13, 62, 25, 62, 50), band(3, 64, 0, 61, 14), band(2, 63, 26, 75, 27, 86, 21), band(1.5, 76, 31, 80, 42)] }],
   ['p2_358', 'oesophago-gastric', 'Pale, thick lining on the left|Dark glands on the right|A sharp border', 'Two linings meet here with no gradual change.', { junction: [[49, 32, 5, 24]], 'squamous-side': [[23, 42, 19, 26]], 'gastric-side': [[71, 46, 17, 38]] }],
   ['p1_133a', 'stomach', 'Large folds (rugae)|Packed, straight glands|A thick mucosa', 'The folds flatten when the stomach fills.'],
   ['p2_318', 'stomach', 'Tightly packed glands|Pale submucosa in the fold|Muscle at the bottom', 'A fold (ruga) is mucosa lifted by a core of submucosa.', { submucosa: [[23, 70, 20, 17], band(3.5, 30, 83, 100, 88)], '~gastric-glands': [[60, 28, 38, 27]] }],
@@ -317,12 +325,26 @@ const ROWS: readonly Row[] = [
   ['bt044', 'small-intestine', 'Finger-like villi|One layer of tall cells|A core with vessels', 'A drawing of three villi: the red vessel and lacteal run up the core.'],
   ['p1_131', 'large-intestine', 'Crypts full of goblet cells|No villi|Muscle below', 'Mucus from the goblet cells eases the faeces along.'],
   ['p2_362a', 'large-intestine', 'Crypts, no villi|Loose tissue between|Thick muscle outside', 'With no villi, the surface is flat between the crypts.'],
+  ['gi239', 'large-intestine', 'Long, straight tubes side by side|Goblet cells all the way down|A flat surface, no villi', 'The crypts are simple tubular glands that open on the flat surface.', { 'tube-long': [band(4.5, 9, 8, 9, 78), band(4.5, 32, 8, 30, 78), band(5, 46, 8, 43, 78), band(5, 71, 8, 67, 78), band(4.5, 88, 8, 86, 76), band(4, 98, 20, 95, 78)], '~lamina': [[20, 45, 6, 28], [54, 35, 3.5, 18]] }],
+  ['gi253', 'large-intestine', 'A wide lumen|Three thick bands of muscle outside|A thin, folded mucosa', 'The outer muscle is gathered into three bands, the taeniae coli.', { taenia: [[36, 12, 6, 5], [15, 66, 5, 7], [94, 57, 4.5, 7]], lumen: [[48, 46, 24, 17], [28, 37, 12, 7], [73, 37, 10, 6], [44, 67, 15, 7]] }],
+  ['gi353', 'large-intestine', 'Rows of white goblet cells|Straight crypts|Muscle under the crypts', 'The crypts end on the muscularis mucosae, the pink band at the lower right.', { '~tube-long': [band(5, 14, 38, 40, 58, 66, 79), band(5, 12, 68, 35, 80, 57, 92), band(5, 53, 43, 76, 62)] }],
+  ['gi355', 'large-intestine', 'Short, even crypts|No villi|Thick muscle below', 'On the left the crypts are cut across and look like rings; on the right they are cut lengthways.', { '~muscle-coat': [band(12, 0, 78, 50, 74, 99, 82)] }],
   ['p2_324', 'appendix', 'Dark follicles all the way round|A small lumen|A complete muscle ring', 'So much lymphoid tissue in so small a tube is typical.', { lymphoid: [[43, 23, 13, 9], [70, 32, 10, 10], [79, 54, 9, 10], [64, 78, 8, 7], [27, 66, 8, 14], [25, 42, 8, 10]], lumen: [[50, 57, 14, 19]] }],
+  ['gi258', 'appendix', 'Dark blue follicles in a ring|A small, star-shaped lumen|An even muscle ring', 'The outer muscle is one even layer, with no taeniae.', { lymphoid: [[32, 27, 6, 6], [45, 25, 5, 5], [59, 27, 5, 6], [75, 34, 4.5, 5], [69, 54, 7, 6], [19, 46, 4, 5], [38, 64, 5, 5], [57, 69, 11, 5]], lumen: [[45, 44, 13, 6], [61, 39, 10, 2], [52, 57, 2, 7], [51, 34, 2, 4], [32, 52, 3, 5]] }],
   ['p2_327', 'tongue', 'Papillae on top|Muscle in every direction|No submucosa', 'Muscle running three ways lets the tongue change shape.'],
+  ['gi42', 'tongue', 'A thick squamous surface|Muscle bundles in many directions|Glands between the muscle', 'Glands lie among the muscle fibres, which is unusual elsewhere.', { 'squamous-lining': [band(5, 0, 17, 10, 14, 20, 13, 30, 11, 45, 10, 60, 11, 72, 15, 82, 18, 92, 20)] }],
+  ['gi43', 'tongue', 'Muscle cut along and across|Bundles that cross at right angles|Purple glands in the gaps', 'This is the core of the tongue: skeletal muscle in several directions, with glands between.'],
+  ['gi45', 'tongue', 'Pointed papillae that lean over|Flakes of keratin at the tips|Muscle below', 'These are filiform papillae: they grip food and have no taste buds.', { '~papilla': [[28, 26, 7, 12], [49, 18, 8, 14], [83, 18, 6, 12]] }],
+  ['gi52', 'tongue', 'One big dome in the middle|A deep moat on each side|Dark serous glands below', 'This is a circumvallate papilla. The glands rinse the moat, so the taste buds can taste the next food.', { papilla: [[50, 28, 21, 26]], '~glands': [[13, 52, 11, 15], [82, 48, 14, 18]] }],
+  ['gi55', 'tongue', 'Flat-topped ridges|Deep furrows between them|Muscle and glands below', 'These are foliate papillae, from the side of the tongue. Ducts of the glands open into the furrows.'],
+  ['gi359', 'tongue', 'A thick lining with rough papillae|Bright muscle in several directions|Pale mucous and dark serous glands', 'Both kinds of gland lie among the muscle.', { 'squamous-lining': [band(5, 3, 52, 6, 68, 14, 62, 19, 48, 26, 38, 33, 34, 40, 28, 48, 23, 56, 21, 65, 18, 75, 14, 85, 14, 99, 13)], '~lymphoid': [[9, 79, 5, 7], [26, 49, 4, 4.5]] }],
   ['p1_142', 'liver', 'Plates that radiate|A central vein|A portal area on the right', 'Blood flows between the plates towards the central vein.', { 'central-vein': [[40, 42, 5, 6]], portal: [[89, 38, 7, 14]] }],
   ['p2_352', 'liver', 'Radiating plates|Central veins|Portal areas between lobules', 'Several lobules lie side by side.', { 'central-vein': [[50, 53, 6, 5], [43, 93, 6, 4]] }],
+  ['gi307', 'liver', 'One white space in the middle|Rows of cells spread out from it|Narrow spaces between the rows', 'The stain turns the fine reticular fibres along the sinusoids black.', { 'central-vein': [[48, 52, 9, 10]] }],
+  ['gi315', 'liver', 'Lobules with faint borders|A small vein in the middle of each|Larger vessels at the corners', 'Portal areas mark the corners, and the central vein lies halfway between them.', { 'central-vein': [[37, 38, 2.5, 4], [83, 35, 2.5, 4], [6, 94, 2, 4]], portal: [[33, 13, 5, 6], [33, 72, 5, 8], [14, 37, 7, 7], [61, 20, 4, 5], [92, 9, 9, 8], [71, 66, 11, 12]] }],
   ['p1_203a', 'pancreas', 'Packed, dark acini|Thin septa|Lobules', 'Each acinus secretes enzymes into a small duct.'],
   ['p1_203b', 'pancreas', 'Dark acini|Pale islets among them|Ducts in the septa', 'The pale islets of Langerhans release hormones into the blood.'],
+  ['gi361', 'pancreas', 'Packed, dark acini|Three pale islets|Thin white septa', 'The acini make enzymes; the paler islets make hormones.', { islet: [[18, 40, 7, 9], [54, 58, 6.5, 8], [75, 43, 4.5, 8]] }],
 
   // ── Airways and lung ──
   ['rs44', 'trachea', 'A nearly complete dark ring|A wide, open lumen|A gap at one side', 'The gap in the C is closed by the trachealis muscle.', { cartilage: [band(4, 18, 40, 17, 60, 24, 77, 43, 87, 64, 86, 79, 72, 84, 53, 82, 37)], lumen: [[50, 50, 27, 27]] }],

@@ -1,0 +1,23 @@
+{
+  "deck": "content/Anatomy-20261003T001157Z-1-002/Anatomy/Micro/GIT/Microscopic Anatomy GIT.pptx edited. 2024pptx.pptx",
+  "pictures": {
+    "gi42": { "slide": 42, "media": "image43.jpeg" },
+    "gi43": { "slide": 43, "media": "image44.jpeg", "crop": [6, 0, 100, 87] },
+    "gi45": { "slide": 45, "media": "image46.emf" },
+    "gi52": { "slide": 52, "media": "image55.emf" },
+    "gi55": { "slide": 55, "media": "image58.emf" },
+    "gi359": { "slide": 359, "media": "image329.jpeg" },
+    "gi139": { "slide": 139, "media": "image126.jpeg" },
+    "gi146": { "slide": 146, "media": "image130.jpeg" },
+    "gi148": { "slide": 148, "media": "image132.png" },
+    "gi151": { "slide": 151, "media": "image136.jpeg" },
+    "gi258": { "slide": 258, "media": "image236.emf" },
+    "gi239": { "slide": 239, "media": "image219.emf", "crop": [0, 0, 48.4, 100] },
+    "gi253": { "slide": 253, "media": "image230.jpeg" },
+    "gi353": { "slide": 353, "media": "image323.png" },
+    "gi355": { "slide": 355, "media": "image325.jpeg" },
+    "gi307": { "slide": 307, "media": "image279.jpeg" },
+    "gi315": { "slide": 315, "media": "image287.png" },
+    "gi361": { "slide": 361, "media": "image331.jpeg" }
+  }
+}
