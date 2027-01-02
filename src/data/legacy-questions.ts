@@ -56,7 +56,7 @@ export type BankQuestion = { id: string; q: string; o: string[]; a: number; e: s
 // Fractions do not nest. Where only plain text will do (Ask AI, the glossary), one is written on one
 // line, a/b, with brackets round a part of more than one term: (mass of solute)/(mass of solution).
 
-export type Run = { t: string; b?: boolean; i?: boolean; sub?: boolean; sup?: boolean; /** Highlighted (a lesson's line to remember: <mark>, data/lesson-marks.ts). */ hl?: boolean; term?: string; frac?: { num: Run[]; den: Run[] } };
+export type Run = { t: string; b?: boolean; i?: boolean; sub?: boolean; sup?: boolean; /** Highlighted (a lesson's line to remember: <mark>, data/lesson-marks.ts). */ hl?: boolean; term?: string; /** A small picture number after the words before it, "2.1" (data/figure-refs.ts); `t` is empty. */ fig?: string; frac?: { num: Run[]; den: Run[] } };
 const unescape = (s: string) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const FRACTION = /<frac><n>([\s\S]*?)<\/n><d>([\s\S]*?)<\/d><\/frac>/g;
 /** One side of a fraction on one line: in brackets when it has more than one term. */
@@ -74,7 +74,7 @@ export function parseRich(src: string): Run[] {
   // Inside a fraction, text goes to its numerator or denominator.
   let frac: { num: Run[]; den: Run[] } | null = null;
   let target = runs;
-  const re = /<(\/?)(b|i|sub|sup|mark|term|frac|n|d)((?:\s+d="[^"]*")?)>|([^<]+)|(<)/g;
+  const re = /<(\/?)(b|i|sub|sup|mark|term|frac|fig|n|d)((?:\s+d="[^"]*")?)>|([^<]+)|(<)/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(src))) {
     const text = m[4] ?? m[5];
@@ -89,13 +89,16 @@ export function parseRich(src: string): Run[] {
       target.push(run);
     } else {
       const close = m[1] === '/';
-      const tag = m[2] as 'b' | 'i' | 'sub' | 'sup' | 'mark' | 'term' | 'frac' | 'n' | 'd';
+      const tag = m[2] as 'b' | 'i' | 'sub' | 'sup' | 'mark' | 'term' | 'frac' | 'fig' | 'n' | 'd';
       if (tag === 'term') {
         if (close) term = undefined;
         else {
           const d = /d="([^"]*)"/.exec(m[3] || '');
           term = d ? unescape(d[1]) : undefined;
         }
+      } else if (tag === 'fig') {
+        const d = close ? null : /d="([^"]*)"/.exec(m[3] || '');
+        if (d) target.push({ t: '', fig: d[1] });
       } else if (tag === 'frac') {
         if (!close) frac = { num: [], den: [] };
         else if (frac) {

@@ -27,3 +27,34 @@
 svg text {
   font-family: 'IBM Plex Sans', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
+
+/* The small picture numbers after words in Microanatomy lessons (components/learning/legacy-blocks.tsx).
+   Raised without changing the height of the line, with more room to tap than the number itself takes. */
+[data-figref] {
+  position: relative;
+  cursor: pointer;
+}
+
+[data-figref]::after {
+  content: attr(data-figref);
+  margin-left: 1px;
+  font-size: 0.64em;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 0;
+  vertical-align: super;
+}
+
+[data-figref] + [data-figref]::after {
+  content: ', ' attr(data-figref);
+}
+
+[data-figref]::before {
+  content: '';
+  position: absolute;
+  inset: -9px -3px;
+}
+
+[data-figref]:hover::after {
+  text-decoration: underline;
+}

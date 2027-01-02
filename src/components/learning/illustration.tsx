@@ -42,7 +42,6 @@ export function IllustrationFigure({ item, side = false }: { item: Illustration;
   // On a phone the words on a 600-wide drawing are too small to read at 330: the opened picture
   // can be pinched larger (components/ui/zoom-pane.tsx).
   const phone = useLayoutWidth() < PHONE;
-  const { height: windowHeight } = useWindowDimensions();
   return (
     <View style={[styles.figure, side && styles.figureSide]}>
       <Interactive
@@ -88,16 +87,26 @@ export function IllustrationFigure({ item, side = false }: { item: Illustration;
       ) : (
         <Text style={[styles.credit, styles.creditPlain]}>{`Image: ${item.credit}`}</Text>
       )}
-      <Sheet visible={open} onClose={() => setOpen(false)} title="Picture" subtitle={item.credit} width={1000}>
-        <ZoomPane minHeight={phone ? Math.round(windowHeight * 0.45) : undefined}>
-          <View style={[styles.big, { aspectRatio: ratio }]}>
-            <Image source={{ uri: uriOf(item.src) }} style={StyleSheet.absoluteFill} contentFit="contain" accessibilityLabel={item.caption} />
-          </View>
-        </ZoomPane>
-        <Text style={styles.bigCaption}>{item.label ? `${item.label}. ` : ''}{item.caption}</Text>
-        {item.note ? <Text style={styles.bigNote}>{item.note}</Text> : null}
-      </Sheet>
+      <PictureSheet item={item} visible={open} onClose={() => setOpen(false)} />
     </View>
+  );
+}
+
+/** A picture opened large, with its caption and note: by tapping it, or its small number in the words (legacy-blocks.tsx). */
+export function PictureSheet({ item, visible, onClose }: { item: Illustration; visible: boolean; onClose: () => void }) {
+  const styles = useThemedStyles(createStyles);
+  const phone = useLayoutWidth() < PHONE;
+  const { height: windowHeight } = useWindowDimensions();
+  return (
+    <Sheet visible={visible} onClose={onClose} title="Picture" subtitle={item.credit} width={1000}>
+      <ZoomPane minHeight={phone ? Math.round(windowHeight * 0.45) : undefined}>
+        <View style={[styles.big, { aspectRatio: item.width / item.height }]}>
+          <Image source={{ uri: uriOf(item.src) }} style={StyleSheet.absoluteFill} contentFit="contain" accessibilityLabel={item.caption} />
+        </View>
+      </ZoomPane>
+      <Text style={styles.bigCaption}>{item.label ? `${item.label}. ` : ''}{item.caption}</Text>
+      {item.note ? <Text style={styles.bigNote}>{item.note}</Text> : null}
+    </Sheet>
   );
 }
 

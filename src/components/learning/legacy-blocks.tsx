@@ -1,12 +1,13 @@
 import { Image } from 'expo-image';
 import { ExplainPoint } from '@/components/learning/explain-point';
-import { BesidePicture, SLIDE_SIDE_WIDTH, usePicturesBeside, wrapPieces, wrapRoot } from '@/components/learning/illustration';
+import { BesidePicture, PictureSheet, SLIDE_SIDE_WIDTH, usePicturesBeside, wrapPieces, wrapRoot } from '@/components/learning/illustration';
 import { emphasisColor } from '@/data/emphasis';
+import { figureNumber } from '@/data/figure-refs';
 import { flowBlocks } from '@/data/picture-flow';
 import { webStyle } from '@/components/ui/web';
 import { FigureExplorer } from '@/components/learning/figure-view';
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { Linking, ScrollView, StyleSheet, type TextStyle, View, type ViewStyle } from 'react-native';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { Linking, Platform, ScrollView, StyleSheet, type TextStyle, View, type ViewStyle } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 import { Icon } from '@/components/ui/icon';
@@ -24,6 +25,8 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 // words show their meaning when tapped.
 
 export const TermContext = createContext<(word: string, meaning: string) => void>(() => {});
+/** Opens a picture of the section by its number ("2.1"). Without it the small numbers are not drawn. */
+const FigureRefContext = createContext<((number: string) => void) | null>(null);
 
 const SUB: Record<string, string> = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉', '+': '₊', '-': '₋', '−': '₋', '=': '₌', '(': '₍', ')': '₎', a: 'ₐ', e: 'ₑ', o: 'ₒ', x: 'ₓ', h: 'ₕ', k: 'ₖ', l: 'ₗ', m: 'ₘ', n: 'ₙ', p: 'ₚ', s: 'ₛ', t: 'ₜ' };
 const SUP: Record<string, string> = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻', '−': '⁻', '=': '⁼', '(': '⁽', ')': '⁾', n: 'ⁿ', i: 'ⁱ' };
@@ -48,6 +51,7 @@ function Runs({ runs, style }: { runs: readonly Run[]; style?: object | object[]
   return (
     <>
       {runs.map((run: Run, i) => {
+        if (run.fig) return <FigureMark key={i} number={run.fig} follows={Boolean(runs[i - 1]?.fig)} />;
         if (run.frac) return <Fraction key={i} num={run.frac.num} den={run.frac.den} style={style} />;
         let text = run.t;
         const st: Record<string, unknown> = {};
@@ -77,6 +81,24 @@ function Runs({ runs, style }: { runs: readonly Run[]; style?: object | object[]
         );
       })}
     </>
+  );
+}
+
+/**
+ * The small raised number after words a picture shows; tapping it opens that picture. On the web it is drawn by
+ * the page's styling (global.css), not as letters, so it never joins copied, highlighted or spoken text, and
+ * it does not change the line's height.
+ * (A link, not a button: the web draws a button as a box of its own, which can part from its word at a line's end.)
+ */
+function FigureMark({ number, follows }: { number: string; follows: boolean }) {
+  const colors = useTheme();
+  const open = useContext(FigureRefContext);
+  if (!open) return null;
+  const web = Platform.OS === 'web' ? { dataSet: { figref: number } } : null;
+  return (
+    <Text {...web} style={{ color: colors.primaryText }} onPress={() => open(number)} accessibilityRole="link" accessibilityLabel={`Figure ${number}`} accessibilityHint="Opens the picture">
+      {web ? null : `${follows ? '˒' : ''}${number.split('.').map((part) => script(part, SUP)).join('·')}`}
+    </Text>
   );
 }
 
@@ -211,8 +233,22 @@ const toIllustration = (b: IllusBlock) => ({ src: b.src, width: b.w, height: b.h
 export function LegacyBlocks({ blocks, inside = false }: { blocks: readonly Block[]; inside?: boolean }) {
   const wraps = usePicturesBeside() && !inside && blocks.some((b) => b.k === 'illus');
   const flow = useMemo(() => flowBlocks(blocks), [blocks]);
+  // The picture whose small number in the words was tapped.
+  const [shown, setShown] = useState<IllusBlock | null>(null);
+  const [visible, setVisible] = useState(false);
+  const openFigure = useCallback((number: string) => {
+    const picture = blocks.find((b): b is IllusBlock => b.k === 'illus' && figureNumber(b.num) === number);
+    if (!picture) return;
+    setShown(picture);
+    setVisible(true);
+  }, [blocks]);
   if (inside) return <BlockList blocks={flow} wraps={false} />;
-  return <View style={wraps ? wrapRoot : null}><BlockList blocks={flow} wraps={wraps} /></View>;
+  return (
+    <FigureRefContext.Provider value={openFigure}>
+      <View style={wraps ? wrapRoot : null}><BlockList blocks={flow} wraps={wraps} /></View>
+      {shown ? <PictureSheet item={toIllustration(shown)} visible={visible} onClose={() => setVisible(false)} /> : null}
+    </FigureRefContext.Provider>
+  );
 }
 
 // "Guess first, then tap to reveal": the answer stays hidden until tapped (micrograph atlas pages).
